@@ -57,7 +57,7 @@ export default function GallerySection() {
   return (
     <section
       id="gallery"
-      className="relative overflow-hidden bg-[#FFFAF6] py-20 lg:py-28 text-[#79545B]"
+      className="relative overflow-hidden bg-[#FFFAF6] py-8 sm:py-12 lg:py-12 text-[#79545B]"
     >
       {/* Ambient Floating Silk Glow Orbs */}
       <motion.div
@@ -90,7 +90,7 @@ export default function GallerySection() {
         <PiFlowerLotusDuotone className="h-48 w-48" />
       </motion.div>
 
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-10">
         {/* TOP HEADER & CATEGORY FILTER PILLS */}
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">

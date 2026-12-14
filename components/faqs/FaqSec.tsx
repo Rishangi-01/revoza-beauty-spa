@@ -45,7 +45,7 @@ export default function FaqSec() {
         className="pointer-events-none absolute -bottom-32 right-0 h-[28rem] w-[28rem] rounded-full bg-[#ff3f5d]/25 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* LEFT COLUMN: Editorial Header & Parallax Image */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">

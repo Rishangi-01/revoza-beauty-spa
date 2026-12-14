@@ -52,9 +52,9 @@ export default function ServiceDetailSec() {
   const activeService = serviceDetailContent.activeService;
 
   return (
-    <section className="relative overflow-visible bg-[#FFFAF6] py-12 sm:py-16 lg:py-20">
+    <section className="relative overflow-visible bg-[#FFFAF6] py-8 sm:py-12 lg:py-12">
 
-      <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-start gap-8 px-4 sm:px-7 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-10 lg:px-10 xl:grid-cols-[300px_minmax(0,1fr)]">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-start gap-8 px-5 sm:px-8 lg:px-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[300px_minmax(0,1fr)]">
 
         {/* =================================
              LEFT STICKY SIDEBAR

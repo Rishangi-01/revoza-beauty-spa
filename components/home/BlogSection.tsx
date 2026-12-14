@@ -61,7 +61,7 @@ export default function BlogSection() {
 
       <div className="pointer-events-none absolute -bottom-40 -left-32 -z-10 h-[400px] w-[400px] rounded-full bg-[#ff3f5d]/10 blur-[120px]" />
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-10">
 
         {/* SECTION HEADING */}
 

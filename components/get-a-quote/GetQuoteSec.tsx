@@ -30,12 +30,12 @@ export default function GetQuoteSection() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#FFFAF6] px-5 py-20 sm:px-8 lg:py-28">
+    <section className="relative overflow-hidden bg-[#FFFAF6] px-5 sm:px-8 lg:px-10 py-8 sm:py-12 lg:py-12">
       {/* Decorative Background */}
       <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-[#E8C5C5]/25 blur-[100px]" />
       <div className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-[#C5A16D]/15 blur-[110px]" />
 
-      <div className="relative mx-auto max-w-7xl">
+      <div className="relative mx-auto max-w-[1600px]">
         <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
 
           {/* Left Content */}

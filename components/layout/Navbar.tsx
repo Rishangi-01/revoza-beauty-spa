@@ -60,12 +60,12 @@ export default function Navbar() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
       className={`fixed left-0 top-0 z-50 w-full transition-all duration-500 ${
-        isScrolled ? "px-0 pt-0" : "px-4 pt-5 sm:px-6 lg:px-10"
+        isScrolled ? "px-0 pt-0" : "pt-5 px-4 sm:px-6 lg:px-10"
       }`}
     >
       <nav
         aria-label={navigationContent.ariaLabel}
-        className={`mx-auto flex w-full max-w-[1600px] items-center justify-between border transition-all duration-500 px-8 sm:px-12 ${
+        className={`mx-auto flex w-full max-w-[1600px] items-center justify-between border transition-all duration-500 px-8 sm:px-10 ${
           isScrolled
             ? "rounded-none border-[#E8C5C5]/60 bg-[#FFFAF6]/95 px-0 py-2 shadow-lg shadow-[#79545B]/10 backdrop-blur-xl"
             : "rounded-full border-white/15 bg-white/[0.07] px-4 py-3 backdrop-blur-xl sm:px-6"

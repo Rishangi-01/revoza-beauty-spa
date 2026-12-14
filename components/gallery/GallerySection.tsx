@@ -42,7 +42,7 @@ export default function SpaGridGallerySection() {
   return (
     <section
       id="gallery"
-      className="relative overflow-hidden bg-[#FFFAF6] py-16 sm:py-20 lg:py-24 text-[#79545B] w-full"
+      className="relative overflow-hidden bg-[#FFFAF6] py-8 sm:py-12 lg:py-12 text-[#79545B] w-full"
     >
       <motion.div
         animate={{
@@ -63,7 +63,7 @@ export default function SpaGridGallerySection() {
         className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-[#C98F98]/25 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-10">
        
         <motion.div
           initial="hidden"

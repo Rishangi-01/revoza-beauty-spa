@@ -54,7 +54,7 @@ export default function OurServices() {
 
       <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#C5A16D]/10 blur-[120px]" />
 
-      <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
+      <div className="relative z-10 mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
           <motion.div
             initial="hidden"

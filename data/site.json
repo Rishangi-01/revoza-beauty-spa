@@ -958,10 +958,7 @@
               "emailLabel": "hello@revozaspa.com",
               "emailHref": "mailto:hello@revozaspa.com"
             },
-            "addressLines": [
-              "Your Spa Address",
-              "New Delhi, India"
-            ],
+            "addressLines": ["Your Spa Address", "New Delhi, India"],
             "emails": ["hello@revozaspa.com"],
             "phones": ["+91 98765 43210"],
             "callLabel": "Call Us Directly",
@@ -1194,7 +1191,11 @@
               {
                 "icon": "concierge-bell",
                 "title": ["Certified Holistic", "Therapists"],
-                "text": ["Licensed specialists trained", "in restorative care", ""]
+                "text": [
+                  "Licensed specialists trained",
+                  "in restorative care",
+                  ""
+                ]
               },
               {
                 "icon": "armchair",
@@ -2477,7 +2478,7 @@
       "icon": "/favicon.webp"
     },
     "navigation": {
-      "logo": "/images/revoza-logo.png",
+      "logo": "/images/revoza-logo.webp",
       "logoAlt": "Revoza Logo",
       "homeAriaLabel": "Revoza Logo",
       "ariaLabel": "Main navigation",
@@ -2514,7 +2515,7 @@
       "closeMenuLabel": "Close menu"
     },
     "footer": {
-      "backgroundImage": "/images/footer-bg.png",
+      "backgroundImage": "/images/footer-bg.webp",
       "about": "An intimate sanctuary dedicated to slow living, organic botanical alchemy, and deeply restorative bodywork designed to quiet the mind and illuminate the skin.",
       "quickLinksTitle": "Quick Links",
       "quickLinks": [
@@ -2550,13 +2551,10 @@
       "contactTitle": "Get In Touch",
       "visitTitle": "Visit Us",
       "bookLabel": "Book Your Escape",
-      "bookHref": "#contact",
+      "bookHref": "/contact",
       "topLabel": "Top",
       "locationTitle": "Our Location",
-      "addressLines": [
-        "Your Spa Address,",
-        "New Delhi, India"
-      ],
+      "addressLines": ["Your Spa Address,", "New Delhi, India"],
       "phoneTitle": "Phone Number",
       "phone": "+91 98765 43210",
       "phoneHref": "tel:+919876543210",
@@ -2579,7 +2577,7 @@
       "backToTopLabel": "Back to top"
     },
     "pageHero": {
-      "image": "/images/hero-bg-image-royal.jpg",
+      "image": "/images/hero-bg-image-royal.webp",
       "imageAlt": "Relaxing luxury spa massage experience",
       "homeLabel": "Home",
       "homeHref": "/",
@@ -2641,7 +2639,7 @@
         "titleFirst": "Our Mission &",
         "titleHighlight": "Vision",
         "description": "More than just a spa, we are a destination for relaxation, rejuvenation and meaningful self-care. Discover the values that inspire everything we do.",
-        "image": "/images/about-main.jpg",
+        "image": "/images/about-main.webp",
         "imageAlt": "Luxury spa wellness and relaxation experience",
         "imageEyebrow": "The Revoza Experience",
         "imageTitle": "Your wellness is our greatest purpose.",
@@ -2702,7 +2700,7 @@
           "Inspiring confidence and mindful self-care"
         ],
         "visionFooter": "Inspiring Confidence & Harmony",
-        "image": "/images/hero-bg-image-royal.jpg",
+        "image": "/images/hero-bg-image-royal.webp",
         "imageAlt": "Luxury spa and wellness experience",
         "promiseEyebrow": "The Revoza Promise",
         "promiseTitleFirst": "Beauty begins with",
@@ -2713,9 +2711,9 @@
     },
     "home": {
       "hero": {
-        "desktopImage": "/images/hero-bg-image-royal.jpg",
+        "desktopImage": "/images/hero-bg-image-royal.webp",
         "desktopImageAlt": "Relaxing spa massage experience",
-        "mobileImage": "/images/hero-bg-image-royal.jpg",
+        "mobileImage": "/images/hero-bg-image-royal.webp",
         "mobileImageAlt": "Relaxing spa massage experience",
         "eyebrow": "Premium Spa Experience",
         "eyebrowSecondary": "Natural Therapies",
@@ -2728,7 +2726,7 @@
         "videoPlaceholder": "Add Your Spa Introduction Video"
       },
       "about": {
-        "image": "/images/beauty-1.jpg",
+        "image": "/images/beauty-1.webp",
         "imageAlt": "Relaxing spa facial treatment",
         "secondaryImage": "/images/spa-products.webp",
         "secondaryImageAlt": "Luxury natural spa products and towels",
@@ -2766,7 +2764,7 @@
             "number": "02",
             "title": "Hot Stone Therapy",
             "description": "Warm stones are gently placed on key points of the body to relax muscles.",
-            "image": "/images/beauty-1.jpg",
+            "image": "/images/beauty-1.webp",
             "href": "/services/hot-stone-therapy",
             "icon": "Hand"
           },
@@ -2774,7 +2772,7 @@
             "number": "03",
             "title": "Facial Skin Treatment",
             "description": "Revitalize your skin with nourishing facial therapies that cleanse & hydrate.",
-            "image": "/images/about-treatment.jpg",
+            "image": "/images/about-treatment.webp",
             "href": "/services/facial-treatment",
             "icon": "Sparkles"
           },
@@ -2782,7 +2780,7 @@
             "number": "04",
             "title": "Swedish Massage",
             "description": "Gentle yet effective massage that enhances blood flow, relieves stress.",
-            "image": "/images/about-1.avif",
+            "image": "/images/stone-spa.webp",
             "href": "/services/swedish-massage",
             "icon": "Waves"
           },
@@ -2790,7 +2788,7 @@
             "number": "05",
             "title": "Deep Tissue Massage",
             "description": "Target tense muscles and improve comfort with therapeutic deep tissue massage.",
-            "image": "/images/about-relax.jpg",
+            "image": "/images/about-relax.webp",
             "href": "/services/deep-tissue-massage",
             "icon": "Flower2"
           },
@@ -2798,7 +2796,7 @@
             "number": "06",
             "title": "Aromatherapy",
             "description": "Experience calming essential oils and gentle techniques for complete relaxation.",
-            "image": "/images/beauty-1.jpg",
+            "image": "/images/beauty-1.webp",
             "href": "/services/aromatherapy",
             "icon": "Leaf"
           },
@@ -2806,7 +2804,7 @@
             "number": "07",
             "title": "Body Wellness",
             "description": "Restore your natural balance with personalized body wellness treatments.",
-            "image": "/images/about-1.avif",
+            "image": "/images/stone-spa.webp",
             "href": "/services/body-wellness",
             "icon": "Heart"
           }
@@ -2820,7 +2818,7 @@
         "description": "Thoughtfully curated therapies, pure botanical formulations, and a candlelit sanctuary designed around your complete renewal.",
         "buttonLabel": "Book Your Experience",
         "buttonHref": "#book-appointment",
-        "image": "/images/about-main.jpg",
+        "image": "/images/about-main.webp",
         "imageAlt": "Serene candlelit spa facial treatment",
         "features": [
           {
@@ -2986,7 +2984,7 @@
       },
       "blog": {
         "eyebrow": "Our Blog",
-        "backgroundImage": "/images/about-treatment.jpg",
+        "backgroundImage": "/images/about-treatment.webp",
         "titleFirst": "Beauty,",
         "titleHighlight": "wellness & inspiration.",
         "description": "Explore our latest stories, wellness tips and beauty inspirations to bring more balance, confidence and relaxation into your everyday life.",
@@ -3007,7 +3005,7 @@
             "readTime": "5 Min Read",
             "title": "The Art of Relaxation: Finding Your Inner Peace",
             "description": "Discover how mindful relaxation and soothing spa rituals can help restore your natural energy and bring balance to your everyday life.",
-            "image": "/images/blog.jpg",
+            "image": "/images/blog.webp",
             "href": "/blog/art-of-relaxation"
           },
           {
@@ -3018,7 +3016,7 @@
             "readTime": "4 Min Read",
             "title": "Unlock the Secret to Naturally Glowing Skin",
             "description": "Explore simple skincare rituals, botanical ingredients and professional facial treatments for healthy, radiant-looking skin.",
-            "image": "/images/gallery-1.png",
+            "image": "/images/gallery-1.webp",
             "href": "/blog/naturally-glowing-skin"
           },
           {
@@ -3029,7 +3027,7 @@
             "readTime": "6 Min Read",
             "title": "Self-Care Is Not a Luxury, It's a Lifestyle",
             "description": "Learn why taking time for yourself matters and how little wellness habits can make a beautiful difference in your daily routine.",
-            "image": "/images/about-treatment.jpg",
+            "image": "/images/about-treatment.webp",
             "href": "/blog/self-care-lifestyle"
           },
           {
@@ -3040,7 +3038,7 @@
             "readTime": "5 Min Read",
             "title": "The Beauty of Rejuvenation: Refresh Your Mind & Body",
             "description": "Discover luxurious beauty treatments and rejuvenating spa experiences that help you feel refreshed, confident and naturally beautiful.",
-            "image": "/images/about-treatment.jpg",
+            "image": "/images/about-treatment.webp",
             "href": "/blog/rejuvenation"
           },
           {
@@ -3051,7 +3049,7 @@
             "readTime": "7 Min Read",
             "title": "Your Complete Guide to Healthy Skin Care",
             "description": "From daily cleansing to nourishing treatments, explore expert skincare tips that help maintain soft, healthy and glowing skin.",
-            "image": "/images/about-treatment.jpg",
+            "image": "/images/about-treatment.webp",
             "href": "/blog/healthy-skin-care"
           },
           {
@@ -3062,7 +3060,7 @@
             "readTime": "4 Min Read",
             "title": "Why Regular Spa Treatments Are Good for You",
             "description": "Understand the benefits of regular spa sessions, therapeutic massages and relaxation rituals for your overall wellness and self-care.",
-            "image": "/images/about-treatment.jpg",
+            "image": "/images/about-treatment.webp",
             "href": "/blog/regular-spa-treatments"
           },
           {
@@ -3073,7 +3071,7 @@
             "readTime": "6 Min Read",
             "title": "Creating Your Own Everyday Wellness Ritual",
             "description": "Transform your everyday routine with mindful habits, calming rituals and simple self-care practices that nurture your body and mind.",
-            "image": "/images/about-treatment.jpg",
+            "image": "/images/about-treatment.webp",
             "href": "/blog/everyday-wellness-ritual"
           },
           {
@@ -3084,7 +3082,7 @@
             "readTime": "5 Min Read",
             "title": "The Ultimate Guide to a Relaxing Facial Experience",
             "description": "Explore the art of professional facials, from deep cleansing to skin nourishment, and discover the secret to a refreshed complexion.",
-            "image": "/images/about-treatment.jpg",
+            "image": "/images/about-treatment.webp",
             "href": "/blog/relaxing-facial-experience"
           }
         ]
@@ -3137,16 +3135,58 @@
         "previousLabel": "Previous gallery photo",
         "nextLabel": "Next gallery photo",
         "closeLabel": "Close lightbox",
-        "reserveLabel": "Reserve This Ritual",  
+        "reserveLabel": "Reserve This Ritual",
         "reserveHref": "#contact",
         "categories": ["All", "Rituals", "Sanctuary", "Botanicals", "Suites"],
         "items": [
-          { "id": "candlelight-massage", "title": "Candlelight Aromatherapy Ritual", "category": "Rituals", "subtitle": "Warm essential oil infusion & holistic cranial release", "duration": "90 Mins", "image": "/images/about-image.jpg" },
-          { "id": "private-suite", "title": "Rosewater Couples Sanctuary", "category": "Suites", "subtitle": "Private cedarwood soaking tub & twilight relaxation lounge", "duration": "120 Mins", "image": "/images/blog.jpg" },
-          { "id": "botanical-elixirs", "title": "Cold-Pressed Botanical Alchemy", "category": "Botanicals", "subtitle": "Hand-blended organic clays, rosehip oils & herbal compresses", "duration": "Organic Lab", "image": "/images/gallery-1.png" },
-          { "id": "glow-facial", "title": "Luminous Rose Quartz Facial", "category": "Rituals", "subtitle": "Lymphatic sculpting massage with pure damask rose hydrosol", "duration": "75 Mins", "image": "/images/gallery-2.png" },
-          { "id": "thermal-lounge", "title": "Serenity Steam & Tea Atrium", "category": "Sanctuary", "subtitle": "Eucalyptus mist sanctuary with artisanal hibiscus infusions", "duration": "Complimentary", "image": "/images/beauty-1.png" },
-          { "id": "hot-stone", "title": "Warm Basalt Stone Therapy", "category": "Rituals", "subtitle": "Deep muscular tension release with volcanic river stones", "duration": "90 Mins", "image": "/images/facial.png" }
+          {
+            "id": "candlelight-massage",
+            "title": "Candlelight Aromatherapy Ritual",
+            "category": "Rituals",
+            "subtitle": "Warm essential oil infusion & holistic cranial release",
+            "duration": "90 Mins",
+            "image": "/images/about-image.webp"
+          },
+          {
+            "id": "private-suite",
+            "title": "Rosewater Couples Sanctuary",
+            "category": "Suites",
+            "subtitle": "Private cedarwood soaking tub & twilight relaxation lounge",
+            "duration": "120 Mins",
+            "image": "/images/blog.webp"
+          },
+          {
+            "id": "botanical-elixirs",
+            "title": "Cold-Pressed Botanical Alchemy",
+            "category": "Botanicals",
+            "subtitle": "Hand-blended organic clays, rosehip oils & herbal compresses",
+            "duration": "Organic Lab",
+            "image": "/images/gallery-1.webp"
+          },
+          {
+            "id": "glow-facial",
+            "title": "Luminous Rose Quartz Facial",
+            "category": "Rituals",
+            "subtitle": "Lymphatic sculpting massage with pure damask rose hydrosol",
+            "duration": "75 Mins",
+            "image": "/images/gallery-2.webp"
+          },
+          {
+            "id": "thermal-lounge",
+            "title": "Serenity Steam & Tea Atrium",
+            "category": "Sanctuary",
+            "subtitle": "Eucalyptus mist sanctuary with artisanal hibiscus infusions",
+            "duration": "Complimentary",
+            "image": "/images/beauty-1.webp"
+          },
+          {
+            "id": "hot-stone",
+            "title": "Warm Basalt Stone Therapy",
+            "category": "Rituals",
+            "subtitle": "Deep muscular tension release with volcanic river stones",
+            "duration": "90 Mins",
+            "image": "/images/facial.webp"
+          }
         ]
       }
     },
@@ -3156,9 +3196,9 @@
         "titleFirst": "Wellness Is a",
         "titleHighlight": "Beautiful Way of Life",
         "description": "True wellness begins when you make time for yourself. Discover a more mindful approach to self-care, where relaxation, beauty, and inner harmony come together.",
-        "mainImage": "/images/about-main.jpg",
+        "mainImage": "/images/about-main.webp",
         "mainImageAlt": "Peaceful luxury spa wellness and relaxation",
-        "floatingImage": "/images/about-image.jpg",
+        "floatingImage": "/images/about-image.webp",
         "floatingImageAlt": "Relaxing wellness treatment",
         "badgeFirst": "Feel",
         "badgeSecond": "Renewed",
@@ -3362,21 +3402,33 @@
       "pageSection": {
         "sidebarTitle": "Explore Our Services",
         "services": [
-          { "name": "Aromatherapy Massage", "href": "/services/aromatherapy-massage" },
-          { "name": "Hot Stone Therapy", "href": "/services/hot-stone-therapy" },
-          { "name": "Facial Skin Treatment", "href": "/services/facial-skin-treatment" },
+          {
+            "name": "Aromatherapy Massage",
+            "href": "/services/aromatherapy-massage"
+          },
+          {
+            "name": "Hot Stone Therapy",
+            "href": "/services/hot-stone-therapy"
+          },
+          {
+            "name": "Facial Skin Treatment",
+            "href": "/services/facial-skin-treatment"
+          },
           { "name": "Swedish Massage", "href": "/services/swedish-massage" },
-          { "name": "Deep Tissue Massage", "href": "/services/deep-tissue-massage" },
+          {
+            "name": "Deep Tissue Massage",
+            "href": "/services/deep-tissue-massage"
+          },
           { "name": "Body Scrub & Detox", "href": "/services/body-scrub-detox" }
         ],
         "activeService": "Deep Tissue Massage",
-        "contactImage": "/images/about-relax.jpg",
+        "contactImage": "/images/about-relax.webp",
         "contactImageAlt": "Relaxing spa treatment",
         "contactTitle": "Contact Us Today!",
         "contactDescription": "Experience profound relaxation as our expert therapists release tension.",
         "contactHref": "/contact-us",
         "contactLabel": "Contact Us",
-        "mainImage": "/images/about-treatment.jpg",
+        "mainImage": "/images/about-treatment.webp",
         "mainImageAlt": "Deep tissue massage spa treatment",
         "introduction": [
           "Our Deep Tissue Massage is designed to provide a holistic wellness experience that calms both mind and body. During the session, our expert therapists use a blend of carefully selected essential oils combined with gentle and precise massage techniques to release tension, relieve stress, and improve overall circulation.",
@@ -3700,16 +3752,16 @@
       ],
       "philosophy": {
         "eyebrow": "Our Wellness Philosophy",
-        "decorationImage": "/images/top-right.png",
+        "decorationImage": "/images/top-right.webp",
         "titleFirst": "Because you deserve",
         "titleHighlight": "more than a treatment.",
         "paragraphs": [
           "We believe a spa experience should be more than simply taking time out. It should be an opportunity to reconnect with yourself, enjoy meaningful care and appreciate the little moments of calm.",
           "That is why every aspect of Revoza is thoughtfully considered, from the atmosphere and products we choose to the personalized attention you receive throughout your visit."
         ],
-        "image": "/images/about-treatment.jpg",
+        "image": "/images/about-treatment.webp",
         "imageAlt": "Relaxing botanical spa treatment",
-        "secondaryImage": "/images/about-relax.jpg",
+        "secondaryImage": "/images/about-relax.webp",
         "secondaryImageAlt": "Botanical spa oils and flowers",
         "points": [
           {
@@ -3871,7 +3923,7 @@
         "certificationBadgeDescription": "Professional Wellness Care",
         "location": "Revoza Wellness Studio",
         "image": "/images/olivia-bennett.webp",
-        "decorationImage": "/images/flower-decoration.png",
+        "decorationImage": "/images/flower-decoration.webp",
         "description": "With over 12 years of experience in holistic skincare and wellness, Aarohi believes that true beauty begins with balance, care and connection. Her approach combines professional skincare expertise with calming botanical rituals to create personalized experiences for every guest.",
         "secondDescription": "Passionate about natural skin renewal and mindful wellness, she specializes in botanical sculpting, lymphatic facial techniques and restorative treatments. Her attention to detail and warm approach help every guest feel comfortable, confident and cared for.",
         "specialtiesTitle": "Areas of Expertise",
@@ -4051,7 +4103,7 @@
           "category": "Facial Rituals",
           "duration": "75 Mins",
           "description": "Purifying mineral clay mask brushed gently with organic rosewater hydrosol for luminous skin.",
-          "image": "/images/gallery-1.png"
+          "image": "/images/gallery-1.webp"
         },
         {
           "id": "orchid-serenity-massage",
@@ -4059,7 +4111,7 @@
           "category": "Bodywork",
           "duration": "90 Mins",
           "description": "Restorative full-body Swedish massage infused with white orchid essence and warm botanical oils.",
-          "image": "/images/gallery-2.png"
+          "image": "/images/gallery-2.webp"
         },
         {
           "id": "frangipani-aromatherapy",
@@ -4067,7 +4119,7 @@
           "category": "Aromatherapy",
           "duration": "90 Mins",
           "description": "Sensory aromatherapy session surrounded by warm candlelight and cold-pressed essential oil elixirs.",
-          "image": "/images/stone-spa.png"
+          "image": "/images/stone-spa.webp"
         },
         {
           "id": "basalt-hot-stone",
@@ -4075,7 +4127,7 @@
           "category": "Deep Tissue",
           "duration": "90 Mins",
           "description": "Smooth river stones warmed to perfection to melt deep muscular tension along the spine.",
-          "image": "/images/facial.png"
+          "image": "/images/facial.webp"
         },
         {
           "id": "private-suite-rejuvenation",
@@ -4083,7 +4135,7 @@
           "category": "Luxury Suites",
           "duration": "120 Mins",
           "description": "Unhurried private sanctuary experience featuring herbal infusions, warm towels, and bespoke care.",
-          "image": "/images/about-image.jpg"
+          "image": "/images/about-image.webp"
         },
         {
           "id": "ayurvedic-herbal-poultice",
@@ -4091,7 +4143,7 @@
           "category": "Ayurveda",
           "duration": "90 Mins",
           "description": "Steamed muslin bundles filled with healing botanicals pressed rhythmically to soothe tired muscles.",
-          "image": "/images/about-treatment.jpg"
+          "image": "/images/about-treatment.webp"
         }
       ]
     },
@@ -4251,35 +4303,35 @@
         {
           "title": "The Art of Relaxation: Finding Your Inner Peace",
           "date": "December 12, 2026",
-          "image": "/images/about-treatment.jpg",
+          "image": "/images/about-treatment.webp",
           "href": "/blog/art-of-relaxation"
         },
         {
           "title": "Unlock the Secret to Naturally Glowing Skin",
           "date": "December 10, 2026",
-          "image": "/images/beauty-1.jpg",
+          "image": "/images/beauty-1.webp",
           "href": "/blog/naturally-glowing-skin"
         },
         {
           "title": "Self-Care Is Not a Luxury, It's a Lifestyle",
           "date": "December 08, 2026",
-          "image": "/images/about-relax.jpg",
+          "image": "/images/about-relax.webp",
           "href": "/blog/self-care-lifestyle"
         },
         {
           "title": "Benefits of Aromatherapy for Your Mind & Body",
           "date": "December 05, 2026",
-          "image": "/images/about-1.avif",
+          "image": "/images/stone-spa.webp",
           "href": "/blog/aromatherapy-benefits"
         }
       ],
-      "contactImage": "/images/about-relax.jpg",
+      "contactImage": "/images/about-relax.webp",
       "contactImageAlt": "Relaxing spa experience",
       "contactTitle": "Need a Moment for Yourself?",
       "contactDescription": "Discover the perfect spa experience and give your body the relaxation it deserves.",
       "contactHref": "/contact-us",
       "contactLabel": "Book Appointment",
-      "heroImage": "/images/about-treatment.jpg",
+      "heroImage": "/images/about-treatment.webp",
       "heroImageAlt": "The art of relaxation spa treatment",
       "category": "Spa & Wellness Journal",
       "titleFirst": "The Art of Relaxation:",
@@ -4325,12 +4377,42 @@
         "introTitle": "Your Privacy, Our Priority",
         "introDescription": "At Revoza, we respect your privacy and are committed to protecting your personal information. This Privacy Policy explains how we handle information collected through our website and services. By using our website, you acknowledge this policy.",
         "sections": [
-          { "number": "01", "title": "Information We Collect", "icon": "UserRound", "content": "We may collect personal information such as your name, email address, phone number, and other details when you contact us, book an appointment, or use our website." },
-          { "number": "02", "title": "How We Use Your Information", "icon": "Database", "content": "Your information helps us manage appointments, respond to enquiries, improve our services, share relevant updates, and provide you with a better experience." },
-          { "number": "03", "title": "Data Protection", "icon": "LockKeyhole", "content": "We take reasonable security measures to protect your personal information against unauthorized access, misuse, alteration, or disclosure." },
-          { "number": "04", "title": "Cookies & Tracking", "icon": "Cookie", "content": "Our website may use cookies and similar technologies to improve website functionality, understand visitor activity, and enhance your browsing experience." },
-          { "number": "05", "title": "Sharing of Information", "icon": "ShieldCheck", "content": "We do not sell your personal information. Information may only be shared with trusted service providers when necessary to operate our services or comply with legal obligations." },
-          { "number": "06", "title": "Your Privacy Rights", "icon": "FileText", "content": "You may contact us to request access to, correction of, or deletion of your personal information, subject to applicable legal requirements." }
+          {
+            "number": "01",
+            "title": "Information We Collect",
+            "icon": "UserRound",
+            "content": "We may collect personal information such as your name, email address, phone number, and other details when you contact us, book an appointment, or use our website."
+          },
+          {
+            "number": "02",
+            "title": "How We Use Your Information",
+            "icon": "Database",
+            "content": "Your information helps us manage appointments, respond to enquiries, improve our services, share relevant updates, and provide you with a better experience."
+          },
+          {
+            "number": "03",
+            "title": "Data Protection",
+            "icon": "LockKeyhole",
+            "content": "We take reasonable security measures to protect your personal information against unauthorized access, misuse, alteration, or disclosure."
+          },
+          {
+            "number": "04",
+            "title": "Cookies & Tracking",
+            "icon": "Cookie",
+            "content": "Our website may use cookies and similar technologies to improve website functionality, understand visitor activity, and enhance your browsing experience."
+          },
+          {
+            "number": "05",
+            "title": "Sharing of Information",
+            "icon": "ShieldCheck",
+            "content": "We do not sell your personal information. Information may only be shared with trusted service providers when necessary to operate our services or comply with legal obligations."
+          },
+          {
+            "number": "06",
+            "title": "Your Privacy Rights",
+            "icon": "FileText",
+            "content": "You may contact us to request access to, correction of, or deletion of your personal information, subject to applicable legal requirements."
+          }
         ]
       },
       "terms": {
@@ -4339,12 +4421,42 @@
         "titleHighlight": "Conditions",
         "description": "Your comfort and trust matter to us. Please take a moment to understand the guidelines that help us provide you with a beautiful and seamless wellness experience.",
         "sections": [
-          { "number": "01", "title": "Acceptance of Terms", "icon": "FileText", "content": "By accessing our website or booking any of our wellness and beauty services, you agree to these Terms & Conditions. Please read them carefully before using our services." },
-          { "number": "02", "title": "Appointments & Bookings", "icon": "CalendarDays", "content": "All appointments are subject to availability. We recommend booking in advance to secure your preferred date and time. Please provide accurate contact information while making a reservation." },
-          { "number": "03", "title": "Cancellation Policy", "icon": "AlertCircle", "content": "If you need to cancel or reschedule an appointment, please inform us in advance. Late cancellations and missed appointments may be subject to applicable charges as communicated at the time of booking." },
-          { "number": "04", "title": "Payments & Pricing", "icon": "CreditCard", "content": "All service prices are subject to change without prior notice. Payments must be completed according to the payment terms communicated during booking. Any applicable taxes or additional charges will be disclosed." },
-          { "number": "05", "title": "Health & Safety", "icon": "Heart", "content": "Please inform our team about any allergies, skin sensitivities, medical conditions, or other relevant concerns before receiving a treatment. Our services are intended for wellness and beauty purposes and are not a substitute for professional medical advice." },
-          { "number": "06", "title": "Privacy & Personal Information", "icon": "ShieldCheck", "content": "We respect your privacy and handle your personal information responsibly. Information shared with us is used to manage appointments, provide services, and improve your overall experience." }
+          {
+            "number": "01",
+            "title": "Acceptance of Terms",
+            "icon": "FileText",
+            "content": "By accessing our website or booking any of our wellness and beauty services, you agree to these Terms & Conditions. Please read them carefully before using our services."
+          },
+          {
+            "number": "02",
+            "title": "Appointments & Bookings",
+            "icon": "CalendarDays",
+            "content": "All appointments are subject to availability. We recommend booking in advance to secure your preferred date and time. Please provide accurate contact information while making a reservation."
+          },
+          {
+            "number": "03",
+            "title": "Cancellation Policy",
+            "icon": "AlertCircle",
+            "content": "If you need to cancel or reschedule an appointment, please inform us in advance. Late cancellations and missed appointments may be subject to applicable charges as communicated at the time of booking."
+          },
+          {
+            "number": "04",
+            "title": "Payments & Pricing",
+            "icon": "CreditCard",
+            "content": "All service prices are subject to change without prior notice. Payments must be completed according to the payment terms communicated during booking. Any applicable taxes or additional charges will be disclosed."
+          },
+          {
+            "number": "05",
+            "title": "Health & Safety",
+            "icon": "Heart",
+            "content": "Please inform our team about any allergies, skin sensitivities, medical conditions, or other relevant concerns before receiving a treatment. Our services are intended for wellness and beauty purposes and are not a substitute for professional medical advice."
+          },
+          {
+            "number": "06",
+            "title": "Privacy & Personal Information",
+            "icon": "ShieldCheck",
+            "content": "We respect your privacy and handle your personal information responsibly. Information shared with us is used to manage appointments, provide services, and improve your overall experience."
+          }
         ]
       },
       "disclaimer": {
@@ -4355,25 +4467,60 @@
         "introTitle": "Important Notice",
         "introDescription": "At Revoza, we believe in transparency and providing clear information to our visitors. This Disclaimer outlines the limitations of information presented on our website and the responsibilities associated with using our website and services. By accessing this website, you acknowledge and agree to the terms mentioned below.",
         "sections": [
-          { "number": "01", "title": "General Information", "icon": "Info", "content": "The information provided on the Revoza website is for general informational and educational purposes only. While we strive to keep all information accurate and up to date, we make no guarantees regarding its completeness, reliability, or accuracy." },
-          { "number": "02", "title": "Professional Advice", "icon": "Stethoscope", "content": "The content available on this website should not be considered a substitute for professional medical, skincare, dermatological, or other specialist advice. Always consult a qualified professional regarding your individual needs and concerns." },
-          { "number": "03", "title": "Treatment Results", "icon": "Heart", "content": "Results from our beauty, skincare, and wellness treatments may vary from person to person depending on individual skin conditions, lifestyle, and other factors. We do not guarantee specific results from any treatment or service." },
-          { "number": "04", "title": "Website Usage", "icon": "ClipboardCheck", "content": "You agree to use this website responsibly and only for lawful purposes. Revoza shall not be held responsible for any loss or damage resulting from the misuse of information, website content, or services provided through this platform." },
-          { "number": "05", "title": "Third-Party Links", "icon": "AlertCircle", "content": "Our website may contain links to external websites or third-party resources for your convenience. We do not control or take responsibility for the content, accuracy, privacy practices, or services offered by these external websites." },
-          { "number": "06", "title": "Limitation of Liability", "icon": "ShieldCheck", "content": "To the extent permitted by applicable law, Revoza shall not be liable for any direct, indirect, incidental, or consequential damages arising from the use of our website, information, or services." },
-          { "number": "07", "title": "Changes to This Disclaimer", "icon": "FileText", "content": "We reserve the right to update, modify, or revise this Disclaimer at any time without prior notice. Any changes will become effective once published on this page. We encourage visitors to review this section periodically." }
+          {
+            "number": "01",
+            "title": "General Information",
+            "icon": "Info",
+            "content": "The information provided on the Revoza website is for general informational and educational purposes only. While we strive to keep all information accurate and up to date, we make no guarantees regarding its completeness, reliability, or accuracy."
+          },
+          {
+            "number": "02",
+            "title": "Professional Advice",
+            "icon": "Stethoscope",
+            "content": "The content available on this website should not be considered a substitute for professional medical, skincare, dermatological, or other specialist advice. Always consult a qualified professional regarding your individual needs and concerns."
+          },
+          {
+            "number": "03",
+            "title": "Treatment Results",
+            "icon": "Heart",
+            "content": "Results from our beauty, skincare, and wellness treatments may vary from person to person depending on individual skin conditions, lifestyle, and other factors. We do not guarantee specific results from any treatment or service."
+          },
+          {
+            "number": "04",
+            "title": "Website Usage",
+            "icon": "ClipboardCheck",
+            "content": "You agree to use this website responsibly and only for lawful purposes. Revoza shall not be held responsible for any loss or damage resulting from the misuse of information, website content, or services provided through this platform."
+          },
+          {
+            "number": "05",
+            "title": "Third-Party Links",
+            "icon": "AlertCircle",
+            "content": "Our website may contain links to external websites or third-party resources for your convenience. We do not control or take responsibility for the content, accuracy, privacy practices, or services offered by these external websites."
+          },
+          {
+            "number": "06",
+            "title": "Limitation of Liability",
+            "icon": "ShieldCheck",
+            "content": "To the extent permitted by applicable law, Revoza shall not be liable for any direct, indirect, incidental, or consequential damages arising from the use of our website, information, or services."
+          },
+          {
+            "number": "07",
+            "title": "Changes to This Disclaimer",
+            "icon": "FileText",
+            "content": "We reserve the right to update, modify, or revise this Disclaimer at any time without prior notice. Any changes will become effective once published on this page. We encourage visitors to review this section periodically."
+          }
         ]
       }
     },
     "testimonialPage": {
-      "backgroundImage": "/images/top-right.png",
+      "backgroundImage": "/images/top-right.webp",
       "items": [
         {
           "name": "Priya Sharma",
           "location": "New Delhi, India",
           "treatment": "Luxury Facial Treatment",
           "rating": 5,
-          "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=85",
+          "image": "/images/emily-carter.webp",
           "review": "My experience at Revoza was absolutely wonderful. The atmosphere was so peaceful, the staff was incredibly welcoming, and my facial treatment left my skin feeling refreshed and glowing. Truly a beautiful escape from everyday life."
         },
         {
@@ -4381,7 +4528,7 @@
           "location": "Noida, India",
           "treatment": "Swedish Massage",
           "rating": 5,
-          "image": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&q=85",
+          "image": "/images/olivia-bennett.webp",
           "review": "From the moment I walked in, everything felt special. The therapists were professional, the ambience was calming, and the massage was exactly what I needed. I left feeling completely relaxed and rejuvenated."
         },
         {
@@ -4389,7 +4536,7 @@
           "location": "Gurugram, India",
           "treatment": "Aromatherapy Experience",
           "rating": 5,
-          "image": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=300&q=85",
+          "image": "/images/daniel-brooks.webp",
           "review": "I absolutely loved the aromatherapy experience. The attention to detail, beautiful interiors and personalized care made the entire session memorable. Revoza has become my favourite self-care destination."
         },
         {
@@ -4397,7 +4544,7 @@
           "location": "Delhi, India",
           "treatment": "Deep Tissue Massage",
           "rating": 5,
-          "image": "https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?w=300&q=85",
+          "image": "/images/daniel-brooks.webp",
           "review": "An amazing wellness experience! The entire team was attentive and made sure I was comfortable throughout my treatment. The peaceful environment makes it the perfect place to unwind."
         },
         {
@@ -4405,8 +4552,32 @@
           "location": "Noida, India",
           "treatment": "Body Wellness Ritual",
           "rating": 5,
-          "image": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=300&q=85",
+          "image": "/images/olivia-bennett.webp",
           "review": "The experience was beyond my expectations. Everything from the welcome to the treatment was thoughtfully planned. I loved the relaxing ambience and would definitely recommend Revoza."
+        },
+        {
+          "name": "Aarushi Malhotra",
+          "location": "South Delhi, India",
+          "treatment": "Hydrating Glow Facial",
+          "rating": 5,
+          "image": "/images/emily-carter.webp",
+          "review": "Revoza exceeded all my expectations! The facial was incredibly soothing, and my skin felt hydrated, soft and radiant afterwards. The staff made me feel special, and every little detail was taken care of. I cannot wait to visit again."
+        },
+        {
+          "name": "Ishita Khanna",
+          "location": "Ghaziabad, India",
+          "treatment": "Relaxing Head & Body Spa",
+          "rating": 5,
+          "image": "/images/olivia-bennett.webp",
+          "review": "One of the most relaxing spa experiences I have ever had. The therapists were extremely skilled, the atmosphere was beautiful, and the entire session helped me forget all my stress. Revoza is truly a hidden gem for self-care."
+        },
+        {
+          "name": "Sanya Bhatia",
+          "location": "Faridabad, India",
+          "treatment": "Premium Body Rejuvenation",
+          "rating": 5,
+          "image": "/images/daniel-brooks.webp",
+          "review": "I had such a lovely experience at Revoza. The personalized attention, luxurious ambience and professional service made everything feel exceptional. I walked out feeling refreshed, energized and completely pampered. Highly recommended!"
         }
       ]
     },

@@ -37,7 +37,7 @@ export default function GalleryHero() {
       <div className="pointer-events-none absolute -left-32 bottom-0 h-64 w-64 rounded-full bg-[#ff3f5d]/10 blur-[100px]" />
 
       
-      <div className="relative z-10 mx-auto w-full max-w-[1380px] px-5 py-20 sm:px-8 lg:px-10">
+      <div className="relative z-10 mx-auto w-full max-w-[1600px] py-20 px-5 sm:px-8 lg:px-10">
 
         <motion.div
           initial={{ opacity: 0, y: 35 }}

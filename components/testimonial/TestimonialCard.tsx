@@ -1,47 +1,53 @@
 
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Quote,
   Star,
   Sparkles,
   Heart,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
-import { spaContentData } from "@/data";
 
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
+import { spaContentData } from "@/data";
 
 const testimonialContent = spaContentData.testimonialPage;
 const testimonials = testimonialContent.items;
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 35 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: "easeOut" as const,
-    },
-  },
-};
+const ITEMS_PER_PAGE = 6;
 
 export default function TestimonialCard() {
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const totalPages = Math.ceil(testimonials.length / ITEMS_PER_PAGE);
+
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+
+  const currentTestimonials = testimonials.slice(
+    startIndex,
+    startIndex + ITEMS_PER_PAGE
+  );
+
+  const handlePageChange = (page: number) => {
+    if (page < 1 || page > totalPages) return;
+
+    setCurrentPage(page);
+
+    document.getElementById("testimonials")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   return (
     <section
       id="testimonials"
-      className="relative isolate overflow-hidden bg-[#FFF] py-20 sm:py-24 lg:py-32 w-full"
+      className="relative isolate w-full overflow-hidden bg-[#FFF] py-8 sm:py-12 lg:py-12"
     >
-
-      {/* <div
-        className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center opacity-[0.07]"
-        style={{
-          backgroundImage: `url('${testimonialContent.backgroundImage}')`,
-        }}
-      /> */}
+      {/* Background Decorations */}
 
       <div className="pointer-events-none absolute -left-40 top-20 -z-10 h-[400px] w-[400px] rounded-full bg-[#E8C5C5]/40 blur-[120px]" />
 
@@ -56,22 +62,35 @@ export default function TestimonialCard() {
         />
       </div>
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-10">
 
-        {/* TESTIMONIAL CAROUSEL */}
+        {/* TESTIMONIAL GRID */}
 
-        <motion.div
-          initial={{ opacity: 0, y: 45 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.9 }}
-          className="relative"
-        >
-          <div
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentPage}
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{
+              opacity: 0,
+              y: -15,
+              transition: { duration: 0.2 },
+            }}
+            transition={{ duration: 0.45 }}
             className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
           >
-            {testimonials.map((item, index) => (
-              <div key={index} className="!h-auto">
+            {currentTestimonials.map((item, index) => (
+              <motion.div
+                key={`${currentPage}-${item.name}`}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.12,
+                  ease: "easeOut",
+                }}
+                className="!h-auto"
+              >
                 <motion.div
                   whileHover={{ y: -9 }}
                   transition={{
@@ -80,6 +99,7 @@ export default function TestimonialCard() {
                   }}
                   className="group relative flex h-full min-h-[390px] flex-col overflow-hidden rounded-[26px] border border-[#E8C5C5]/70 bg-white p-6 shadow-[0_10px_40px_rgba(121,84,91,0.04)] transition-all duration-500 hover:border-[#C98F98] hover:shadow-[0_25px_55px_rgba(121,84,91,0.12)] sm:p-7"
                 >
+
                   {/* TOP DECORATION */}
 
                   <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#F8EFE8] transition-transform duration-700 group-hover:scale-150" />
@@ -92,13 +112,15 @@ export default function TestimonialCard() {
                     </div>
 
                     <div className="relative flex gap-1 pt-2 text-[#C5A16D]">
-                      {Array.from({ length: item.rating }).map((_, index) => (
-                        <Star
-                          key={index}
-                          size={14}
-                          fill="currentColor"
-                        />
-                      ))}
+                      {Array.from({ length: item.rating }).map(
+                        (_, starIndex) => (
+                          <Star
+                            key={starIndex}
+                            size={14}
+                            fill="currentColor"
+                          />
+                        )
+                      )}
                     </div>
                   </div>
 
@@ -153,10 +175,90 @@ export default function TestimonialCard() {
                   <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-[#ff3f5d] to-[#C5A16D] transition-all duration-700 group-hover:w-full" />
 
                 </motion.div>
-              </div>
+              </motion.div>
             ))}
-          </div>
-        </motion.div>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* PAGINATION */}
+
+        {totalPages > 1 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mt-12 flex flex-wrap items-center justify-center gap-2 sm:mt-14 sm:gap-3"
+          >
+
+            {/* PREVIOUS */}
+
+            <button
+              onClick={() => handlePageChange(currentPage - 1)}
+              disabled={currentPage === 1}
+              aria-label="Previous page"
+              className="group flex h-11 w-11 items-center justify-center rounded-full border border-[#E8C5C5] bg-white text-[#79545B] transition-all duration-300 hover:border-[#ff3f5d] hover:bg-[#ff3f5d] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#E8C5C5] disabled:hover:bg-white disabled:hover:text-[#79545B] sm:h-12 sm:w-12"
+            >
+              <ChevronLeft
+                size={20}
+                className="transition-transform group-hover:-translate-x-1"
+              />
+            </button>
+
+            {/* PAGE NUMBERS */}
+
+            {Array.from(
+              { length: totalPages },
+              (_, index) => index + 1
+            ).map((page) => (
+              <button
+                key={page}
+                onClick={() => handlePageChange(page)}
+                aria-label={`Go to page ${page}`}
+                aria-current={currentPage === page ? "page" : undefined}
+                className={`flex h-11 w-11 items-center justify-center rounded-full text-sm font-semibold transition-all duration-300 sm:h-12 sm:w-12 ${
+                  currentPage === page
+                    ? "scale-105 bg-[#ff3f5d] text-white shadow-[0_6px_20px_rgba(255,63,93,0.25)]"
+                    : "border border-[#E8C5C5] bg-white text-[#79545B] hover:border-[#ff3f5d] hover:bg-[#F8EFE8] hover:text-[#ff3f5d]"
+                }`}
+              >
+                {page}
+              </button>
+            ))}
+
+            {/* NEXT */}
+
+            <button
+              onClick={() => handlePageChange(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              aria-label="Next page"
+              className="group flex h-11 w-11 items-center justify-center rounded-full border border-[#E8C5C5] bg-white text-[#79545B] transition-all duration-300 hover:border-[#ff3f5d] hover:bg-[#ff3f5d] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#E8C5C5] disabled:hover:bg-white disabled:hover:text-[#79545B] sm:h-12 sm:w-12"
+            >
+              <ChevronRight
+                size={20}
+                className="transition-transform group-hover:translate-x-1"
+              />
+            </button>
+
+          </motion.div>
+        )}
+
+        {/* PAGE INFORMATION */}
+
+        {totalPages > 1 && (
+          <p className="mt-5 text-center text-xs font-medium tracking-wide text-[#A79589]">
+            Showing{" "}
+            <span className="font-semibold text-[#79545B]">
+              {startIndex + 1}–
+              {Math.min(startIndex + ITEMS_PER_PAGE, testimonials.length)}
+            </span>{" "}
+            of{" "}
+            <span className="font-semibold text-[#79545B]">
+              {testimonials.length}
+            </span>{" "}
+            testimonials
+          </p>
+        )}
 
       </div>
     </section>

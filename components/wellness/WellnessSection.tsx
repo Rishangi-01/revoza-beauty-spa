@@ -52,12 +52,12 @@ const WellnessSection = () => {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#FFFAF6] px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+    <section className="relative overflow-hidden bg-[#FFFAF6] py-8 sm:py-12 lg:py-12 px-5 sm:px-8 lg:px-10">
       {/* Background Decorations */}
       <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#E8C5C5]/25 blur-[100px]" />
       <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-[#C5A16D]/10 blur-[110px]" />
 
-      <div className="relative mx-auto max-w-7xl">
+      <div className="relative mx-auto max-w-[1600px]">
         {/* Section Heading */}
         <motion.div
           initial="hidden"

@@ -35,7 +35,7 @@ const fadeUp = {
 
 export default function TermsConditionsSection() {
   return (
-    <section className="relative overflow-hidden bg-[#FFFAF6] px-4 py-20 sm:px-6 lg:px-8 lg:py-28 w-full">
+    <section className="relative overflow-hidden bg-[#FFFAF6] px-5 sm:px-8 lg:px-10 py-8 sm:py-12 lg:py-12 w-full">
       {/* Decorative Background */}
       <div className="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-[#E8C5C5]/25 blur-3xl" />
       <div className="pointer-events-none absolute -left-32 bottom-10 h-80 w-80 rounded-full bg-[#F8EFE8] blur-3xl" />

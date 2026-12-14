@@ -37,13 +37,13 @@ const fadeUp = {
 
 export default function DisclaimerSection() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#FFFAF6] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section className="relative w-full overflow-hidden bg-[#FFFAF6] px-5 sm:px-8 lg:px-10 py-8 sm:py-12 lg:py-12">
 
      
       <div className="pointer-events-none absolute -left-32 top-40 h-72 w-72 rounded-full bg-[#E8C5C5]/20 blur-[100px]" />
       <div className="pointer-events-none absolute -right-32 bottom-20 h-80 w-80 rounded-full bg-[#C5A16D]/10 blur-[110px]" />
 
-      <div className="relative mx-auto max-w-5xl">
+      <div className="relative mx-auto max-w-[1600px]">
 
        
         <motion.div

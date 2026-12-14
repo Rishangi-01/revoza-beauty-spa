@@ -102,7 +102,7 @@ export default function Footer() {
         <PiFlowerLotusDuotone className="h-44 w-44" />
       </motion.div>
 
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-10">
         {/* 2. FLOATING VIP NEWSLETTER & SANCTUARY INVITE CARD */}
         <motion.div
           initial={{ opacity: 0, y: 26 }}

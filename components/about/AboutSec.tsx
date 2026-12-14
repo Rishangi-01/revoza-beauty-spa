@@ -32,7 +32,7 @@ export default function AboutSec() {
       <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-[#E8C5C5]/15 blur-[100px]" />
       <div className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-[#C5A16D]/10 blur-[110px]" />
 
-      <div className="relative mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-12 lg:px-10">
+      <div className="relative mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-14 px-5 sm:px-8 lg:px-10 lg:grid-cols-2 lg:gap-12">
 
       
         <motion.div

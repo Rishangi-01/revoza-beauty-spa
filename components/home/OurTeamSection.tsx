@@ -33,7 +33,7 @@ export default function OurTeamSection() {
   return (
     <section
       id="our-team"
-      className="relative overflow-hidden bg-[#FFF] py-8 sm:py-12 lg:py-12 px-4 sm:px-8 lg:px-16 text-[#2B1E20] w-full"
+      className="relative overflow-hidden bg-[#FFF] py-8 sm:py-12 lg:py-12 px-5 sm:px-8 lg:px-10 text-[#2B1E20] w-full"
     >
       <div
         aria-hidden="true"
@@ -44,7 +44,7 @@ export default function OurTeamSection() {
         className="pointer-events-none absolute -bottom-24 right-0 h-96 w-96 rounded-full bg-[#E8C5C5]/30 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl">
+      <div className="relative mx-auto max-w-[1600px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

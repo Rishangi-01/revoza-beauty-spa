@@ -34,7 +34,7 @@ export default function WhyChooseUsSection() {
   return (
     <section
       id="why-choose-us"
-      className="relative overflow-hidden bg-[#FFF] py-8 sm:py-12 lg:py-12 px-4 sm:px-8 lg:px-16 text-[#2B1E20]"
+      className="relative overflow-hidden bg-[#FFF] py-8 sm:py-12 lg:py-12 px-5 sm:px-8 lg:px-10 text-[#2B1E20]"
     >
       <div
         aria-hidden="true"
@@ -45,7 +45,7 @@ export default function WhyChooseUsSection() {
         className="pointer-events-none absolute bottom-0 -left-24 h-80 w-80 rounded-full bg-[#F8EFE8] blur-2xl"
       />
 
-      <div className="relative mx-auto max-w-7xl">
+      <div className="relative mx-auto max-w-[1600px]">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
           <motion.div

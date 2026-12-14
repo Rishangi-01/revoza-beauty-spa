@@ -70,7 +70,7 @@ export default function ContactSection() {
 
       <div className="absolute -bottom-40 -left-40 -z-10 h-[450px] w-[450px] rounded-full bg-[#C98F98]/20 blur-[130px]" />
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-10">
 
         {/* MAIN GRID */}
 

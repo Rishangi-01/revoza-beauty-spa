@@ -41,7 +41,7 @@ export default function Hero() {
       <div className="pointer-events-none absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-[#d66775]/20 blur-[120px]" />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto grid w-full max-w-[1380px] grid-cols-1 items-center gap-12 px-5 pb-16 pt-36 sm:px-8 sm:pt-40 lg:grid-cols-[1.3fr_0.7fr] lg:px-10 lg:pb-20">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-12 pb-16 pt-36 sm:pt-40 lg:grid-cols-[1.3fr_0.7fr] px-5 sm:px-8 lg:px-10 lg:pb-20">
 
         <motion.div
           initial="hidden"

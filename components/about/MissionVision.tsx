@@ -32,12 +32,12 @@ const missionVisionIcons: Record<string, LucideIcon> = { Target, Eye };
 
 export default function MissionVision() {
   return (
-    <section className="relative overflow-x-clip bg-[#FFFAF6] py-20 sm:py-24 lg:py-28">
+    <section className="relative overflow-x-clip bg-[#FFFAF6] py-8 sm:py-12 lg:py-12">
       <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-[#E8C5C5]/25 blur-[120px]" />
 
       <div className="pointer-events-none absolute -right-40 bottom-10 h-96 w-96 rounded-full bg-[#ff3f5d]/[0.06] blur-[130px]" />
 
-      <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
+      <div className="relative z-10 mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-10">
         <motion.div
           initial="hidden"
           whileInView="visible"

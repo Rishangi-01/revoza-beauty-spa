@@ -91,10 +91,10 @@ export default function WhyChooseUsSec() {
         />
       </div>
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-10">
         <div className="border-t border-[#E8C5C5]/60 py-12 sm:py-16 lg:py-16">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
-            {/* IMAGE COLLAGE */}
+            
 
             <motion.div
               initial={{ opacity: 0, x: -40 }}
@@ -115,7 +115,7 @@ export default function WhyChooseUsSec() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#493239]/45 to-transparent" />
               </div>
 
-              {/* SECOND FLOATING IMAGE */}
+              
 
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
@@ -133,7 +133,7 @@ export default function WhyChooseUsSec() {
                 />
               </motion.div>
 
-              {/* FLOATING LOTUS */}
+            
 
               <motion.div
                 animate={{ rotate: 360 }}
@@ -148,7 +148,7 @@ export default function WhyChooseUsSec() {
               </motion.div>
             </motion.div>
 
-            {/* CONTENT */}
+            
 
             <motion.div
               initial={{ opacity: 0, x: 40 }}

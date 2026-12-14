@@ -39,7 +39,7 @@ export default function TeamDetailsSection() {
   return (
     <section
       id="team-details"
-      className="relative isolate overflow-hidden bg-[#FFFAF6] py-20 text-[#79545B] sm:py-24 lg:py-28 w-full"
+      className="relative isolate overflow-hidden bg-[#FFFAF6] text-[#79545B] py-8 sm:py-12 lg:py-12 w-full"
     >
       {/* BACKGROUND DECORATIONS */}
 
@@ -56,7 +56,7 @@ export default function TeamDetailsSection() {
         }}
       />
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-10">
 
         {/* MAIN TWO COLUMN LAYOUT */}
 
