@@ -8,68 +8,14 @@ import {
   Sparkles,
   Heart,
 } from "lucide-react";
+import { spaContentData } from "@/data";
 
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 
-const testimonials = [
-  {
-    id: 1,
-    name: "Priya Sharma",
-    location: "New Delhi, India",
-    treatment: "Luxury Facial Treatment",
-    rating: 5,
-    image:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=85",
-    review:
-      "My experience at Revoza was absolutely wonderful. The atmosphere was so peaceful, the staff was incredibly welcoming, and my facial treatment left my skin feeling refreshed and glowing. Truly a beautiful escape from everyday life.",
-  },
-  {
-    id: 2,
-    name: "Ananya Mehta",
-    location: "Noida, India",
-    treatment: "Swedish Massage",
-    rating: 5,
-    image:
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&q=85",
-    review:
-      "From the moment I walked in, everything felt special. The therapists were professional, the ambience was calming, and the massage was exactly what I needed. I left feeling completely relaxed and rejuvenated.",
-  },
-  {
-    id: 3,
-    name: "Ritika Kapoor",
-    location: "Gurugram, India",
-    treatment: "Aromatherapy Experience",
-    rating: 5,
-    image:
-      "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=300&q=85",
-    review:
-      "I absolutely loved the aromatherapy experience. The attention to detail, beautiful interiors and personalized care made the entire session memorable. Revoza has become my favourite self-care destination.",
-  },
-  {
-    id: 4,
-    name: "Meera Verma",
-    location: "Delhi, India",
-    treatment: "Deep Tissue Massage",
-    rating: 5,
-    image:
-      "https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?w=300&q=85",
-    review:
-      "An amazing wellness experience! The entire team was attentive and made sure I was comfortable throughout my treatment. The peaceful environment makes it the perfect place to unwind.",
-  },
-  {
-    id: 5,
-    name: "Kavya Malhotra",
-    location: "Noida, India",
-    treatment: "Body Wellness Ritual",
-    rating: 5,
-    image:
-      "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=300&q=85",
-    review:
-      "The experience was beyond my expectations. Everything from the welcome to the treatment was thoughtfully planned. I loved the relaxing ambience and would definitely recommend Revoza.",
-  },
-];
+const testimonialContent = spaContentData.testimonialPage;
+const testimonials = testimonialContent.items;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 35 },
@@ -93,8 +39,7 @@ export default function TestimonialCard() {
       {/* <div
         className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center opacity-[0.07]"
         style={{
-          backgroundImage:
-            "url('/images/top-right.png')",
+          backgroundImage: `url('${testimonialContent.backgroundImage}')`,
         }}
       /> */}
 
@@ -106,8 +51,7 @@ export default function TestimonialCard() {
         <div
           className="h-full w-full bg-cover bg-left-bottom"
           style={{
-            backgroundImage:
-              "url('/images/top-right.png')",
+            backgroundImage: `url('${testimonialContent.backgroundImage}')`,
           }}
         />
       </div>
@@ -127,7 +71,7 @@ export default function TestimonialCard() {
             className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
           >
             {testimonials.map((item, index) => (
-              <div key={item.id} className="!h-auto">
+              <div key={index} className="!h-auto">
                 <motion.div
                   whileHover={{ y: -9 }}
                   transition={{
@@ -148,9 +92,9 @@ export default function TestimonialCard() {
                     </div>
 
                     <div className="relative flex gap-1 pt-2 text-[#C5A16D]">
-                      {Array.from({ length: item.rating }).map((_, i) => (
+                      {Array.from({ length: item.rating }).map((_, index) => (
                         <Star
-                          key={i}
+                          key={index}
                           size={14}
                           fill="currentColor"
                         />

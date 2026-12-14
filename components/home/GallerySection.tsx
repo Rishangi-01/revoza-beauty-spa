@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { Suspense, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import {
@@ -19,6 +19,7 @@ import {
   Camera,
 } from "lucide-react";
 import { PiFlowerLotusDuotone, PiSparkleDuotone } from "react-icons/pi";
+import { spaContentData } from "@/data";
 
 // Import Swiper styles (ensure these are imported in your global CSS or component)
 import "swiper/css";
@@ -29,82 +30,27 @@ import "swiper/css/effect-coverflow";
 interface GalleryItem {
   id: string;
   title: string;
-  category: "Rituals" | "Sanctuary" | "Botanicals" | "Suites";
+  category: string;
   subtitle: string;
   duration: string;
   image: string;
 }
 
-const galleryItems: GalleryItem[] = [
-  {
-    id: "candlelight-massage",
-    title: "Candlelight Aromatherapy Ritual",
-    category: "Rituals",
-    subtitle: "Warm essential oil infusion & holistic cranial release",
-    duration: "90 Mins",
-    image:
-      "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1100&q=85",
-  },
-  {
-    id: "private-suite",
-    title: "Rosewater Couples Sanctuary",
-    category: "Suites",
-    subtitle: "Private cedarwood soaking tub & twilight relaxation lounge",
-    duration: "120 Mins",
-    image:
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1100&q=85",
-  },
-  {
-    id: "botanical-elixirs",
-    title: "Cold-Pressed Botanical Alchemy",
-    category: "Botanicals",
-    subtitle: "Hand-blended organic clays, rosehip oils & herbal compresses",
-    duration: "Organic Lab",
-    image:
-      "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1100&q=85",
-  },
-  {
-    id: "glow-facial",
-    title: "Luminous Rose Quartz Facial",
-    category: "Rituals",
-    subtitle: "Lymphatic sculpting massage with pure damask rose hydrosol",
-    duration: "75 Mins",
-    image:
-      "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1100&q=85",
-  },
-  {
-    id: "thermal-lounge",
-    title: "Serenity Steam & Tea Atrium",
-    category: "Sanctuary",
-    subtitle: "Eucalyptus mist sanctuary with artisanal hibiscus infusions",
-    duration: "Complimentary",
-    image:
-      "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1100&q=85",
-  },
-  {
-    id: "hot-stone",
-    title: "Warm Basalt Stone Therapy",
-    category: "Rituals",
-    subtitle: "Deep muscular tension release with volcanic river stones",
-    duration: "90 Mins",
-    image:
-      "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1100&q=85",
-  },
-];
-
-const categories = ["All", "Rituals", "Sanctuary", "Botanicals", "Suites"] as const;
+const galleryContent = spaContentData.home.gallery;
+const galleryItems: GalleryItem[] = galleryContent.items;
+const categories = galleryContent.categories;
 type CategoryFilter = (typeof categories)[number];
 
 const luxuryEase = [0.22, 1, 0.36, 1] as const;
 
 export default function GallerySection() {
-  const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>("All");
+  const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>(categories[0]);
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const swiperRef = useRef<SwiperType | null>(null);
 
   const filteredItems =
-    selectedCategory === "All"
+    selectedCategory === galleryContent.categories[0]
       ? galleryItems
       : galleryItems.filter((item) => item.category === selectedCategory);
 
@@ -160,7 +106,7 @@ export default function GallerySection() {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#ff3f5d]" />
               </span>
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#79545B]">
-                Visual Sanctuary Tour
+                {galleryContent.badge}
               </span>
             </motion.div>
 
@@ -171,9 +117,9 @@ export default function GallerySection() {
               transition={{ duration: 0.75, delay: 0.1, ease: luxuryEase }}
               className="mt-6 font-serif text-4xl font-semibold leading-[1.12] tracking-tight text-[#79545B] sm:text-5xl"
             >
-              Glimpses into our{" "}
+              {galleryContent.heading}{" "}
               <span className="relative inline-block font-normal italic text-[#C98F98]">
-                tranquil world
+                {galleryContent.highlight}
                 <motion.span
                   initial={{ scaleX: 0 }}
                   whileInView={{ scaleX: 1 }}
@@ -193,11 +139,11 @@ export default function GallerySection() {
             transition={{ duration: 0.7, delay: 0.2, ease: luxuryEase }}
             className="flex flex-wrap items-center gap-2 rounded-full border border-[#E8C5C5] bg-[#F8EFE8] p-1.5"
           >
-            {categories.map((cat) => {
+            {categories.map((cat, index) => {
               const isActive = selectedCategory === cat;
               return (
                 <button
-                  key={cat}
+                  key={index}
                   type="button"
                   onClick={() => {
                     setSelectedCategory(cat);
@@ -240,48 +186,49 @@ export default function GallerySection() {
           transition={{ duration: 0.85, delay: 0.15, ease: luxuryEase }}
           className="relative mt-12 lg:mt-16"
         >
-          <Swiper
-            key={selectedCategory}
-            modules={[Autoplay, Navigation, Pagination, EffectCoverflow]}
-            effect="coverflow"
-            grabCursor
-            centeredSlides
-            loop={filteredItems.length > 2}
-            slidesPerView={1.15}
-            spaceBetween={24}
-            speed={850}
-            autoplay={{
-              delay: 4200,
-              disableOnInteraction: false,
-              pauseOnMouseEnter: true,
-            }}
-            coverflowEffect={{
-              rotate: 8,
-              stretch: 0,
-              depth: 120,
-              modifier: 1.4,
-              slideShadows: false,
-            }}
-            breakpoints={{
-              640: {
-                slidesPerView: 1.55,
-                spaceBetween: 28,
-              },
-              1024: {
-                slidesPerView: 2.35,
-                spaceBetween: 36,
-              },
-            }}
-            onSwiper={(swiper) => {
-              swiperRef.current = swiper;
-            }}
-            onSlideChange={(swiper) => {
-              setActiveSlideIndex(swiper.realIndex);
-            }}
-            className="!overflow-visible pb-6"
-          >
-            {filteredItems.map((item, idx) => (
-              <SwiperSlide key={item.id}>
+          <Suspense fallback={<div className="h-[380px] sm:h-[440px]" />}>
+            <Swiper
+              key={selectedCategory}
+              modules={[Autoplay, Navigation, Pagination, EffectCoverflow]}
+              effect="coverflow"
+              grabCursor
+              centeredSlides
+              loop={filteredItems.length > 2}
+              slidesPerView={1.15}
+              spaceBetween={24}
+              speed={850}
+              autoplay={{
+                delay: 4200,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }}
+              coverflowEffect={{
+                rotate: 8,
+                stretch: 0,
+                depth: 120,
+                modifier: 1.4,
+                slideShadows: false,
+              }}
+              breakpoints={{
+                640: {
+                  slidesPerView: 1.55,
+                  spaceBetween: 28,
+                },
+                1024: {
+                  slidesPerView: 2.35,
+                  spaceBetween: 36,
+                },
+              }}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+              }}
+              onSlideChange={(swiper) => {
+                setActiveSlideIndex(swiper.realIndex);
+              }}
+              className="!overflow-visible pb-6"
+            >
+              {filteredItems.map((item, index) => (
+                <SwiperSlide key={index}>
                 {({ isActive }) => (
                   <motion.div
                     whileHover={{ y: -8 }}
@@ -327,10 +274,10 @@ export default function GallerySection() {
                       <div className="absolute right-4 bottom-4 left-4 z-10 rounded-2xl border border-[#FFFFFF]/30 bg-[#FFFFFF]/92 p-4 backdrop-blur-md transition-all duration-300 group-hover:bg-[#FFFFFF] sm:p-5">
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono text-xs font-semibold text-[#C5A16D]">
-                            0{idx + 1} · {item.duration}
+                            0{index + 1} · {item.duration}
                           </span>
                           <span className="text-[11px] font-semibold text-[#ff3f5d] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                            View Fullscreen →
+                            {galleryContent.fullscreenLabel}
                           </span>
                         </div>
 
@@ -344,9 +291,10 @@ export default function GallerySection() {
                     </div>
                   </motion.div>
                 )}
-              </SwiperSlide>
-            ))}
-          </Swiper>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </Suspense>
 
           {/* CUSTOM NAVIGATION & PROGRESS BAR FOOTER */}
           <div className="mt-8 flex flex-col items-center justify-between gap-5 rounded-3xl border border-[#E8C5C5] bg-[#F8EFE8]/85 px-6 py-4 sm:flex-row">
@@ -363,14 +311,14 @@ export default function GallerySection() {
               <div className="h-4 w-px bg-[#E8C5C5]" />
 
               <div className="flex items-center gap-2">
-                {filteredItems.map((item, idx) => {
-                  const active = idx === activeSlideIndex % filteredItems.length;
+                {filteredItems.map((item, index) => {
+                  const active = index === activeSlideIndex % filteredItems.length;
                   return (
                     <button
-                      key={item.id}
+                      key={index}
                       type="button"
-                      aria-label={`Go to slide ${idx + 1}`}
-                      onClick={() => swiperRef.current?.slideToLoop(idx)}
+                      aria-label={galleryContent.slideLabelTemplate.replace("{number}", String(index + 1))}
+                      onClick={() => swiperRef.current?.slideToLoop(index)}
                       className={`h-2 rounded-full transition-all duration-300 ${
                         active
                           ? "w-7 bg-[#ff3f5d]"
@@ -389,7 +337,7 @@ export default function GallerySection() {
                 whileHover={{ scale: 1.07, x: -2 }}
                 whileTap={{ scale: 0.94 }}
                 onClick={() => swiperRef.current?.slidePrev()}
-                aria-label="Previous gallery photo"
+                aria-label={galleryContent.previousLabel}
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E8C5C5] bg-[#FFFFFF] text-[#79545B] shadow-2xs transition-colors hover:border-[#ff3f5d] hover:bg-[#ff3f5d] hover:text-[#FFFFFF]"
               >
                 <ChevronLeft className="h-5 w-5" />
@@ -400,7 +348,7 @@ export default function GallerySection() {
                 whileHover={{ scale: 1.07, x: 2 }}
                 whileTap={{ scale: 0.94 }}
                 onClick={() => swiperRef.current?.slideNext()}
-                aria-label="Next gallery photo"
+                aria-label={galleryContent.nextLabel}
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E8C5C5] bg-[#FFFFFF] text-[#79545B] shadow-2xs transition-colors hover:border-[#ff3f5d] hover:bg-[#ff3f5d] hover:text-[#FFFFFF]"
               >
                 <ChevronRight className="h-5 w-5" />
@@ -435,7 +383,7 @@ export default function GallerySection() {
                 whileHover={{ scale: 1.08, rotate: 90 }}
                 whileTap={{ scale: 0.94 }}
                 onClick={() => setLightboxItem(null)}
-                aria-label="Close lightbox"
+                aria-label={galleryContent.closeLabel}
                 className="absolute top-4 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[#E8C5C5] bg-[#FFFFFF]/95 text-[#79545B] shadow-lg transition-colors hover:border-[#ff3f5d] hover:bg-[#ff3f5d] hover:text-[#FFFFFF]"
               >
                 <X className="h-5 w-5" />
@@ -469,13 +417,13 @@ export default function GallerySection() {
                 </div>
 
                 <motion.a
-                  href="#contact"
+                  href={galleryContent.reserveHref}
                   onClick={() => setLightboxItem(null)}
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
                   className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#ff3f5d] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#FFFFFF] shadow-[0_12px_26px_-6px_rgba(255,63,93,0.48)] transition-colors hover:bg-[#e63551]"
                 >
-                  Reserve This Ritual
+                  {galleryContent.reserveLabel}
                 </motion.a>
               </div>
             </motion.div>

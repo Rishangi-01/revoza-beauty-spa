@@ -11,6 +11,8 @@ import {
   Flower2,
   ShieldCheck,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { spaContentData } from "@/data";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 35 },
@@ -24,36 +26,9 @@ const fadeUp = {
   },
 };
 
-const cardData = [
-  {
-    id: "01",
-    label: "OUR MISSION",
-    title: "Making wellness a beautiful part of everyday life.",
-    description:
-      "Our mission is to create a peaceful sanctuary where every individual can reconnect with themselves. Through personalized spa treatments, expert care and natural wellness therapies, we make relaxation an essential part of a healthier lifestyle.",
-    icon: Target,
-    points: [
-      "Personalized spa experiences",
-      "Expert and compassionate care",
-      "Natural and holistic wellness",
-    ],
-    variant: "mission",
-  },
-  {
-    id: "02",
-    label: "OUR VISION",
-    title: "Inspiring a world that feels healthier and happier.",
-    description:
-      "Our vision is to become a trusted destination for holistic wellness, where luxury meets meaningful self-care. We aspire to inspire people to embrace balance, inner peace and a more beautiful relationship with their well-being.",
-    icon: Eye,
-    points: [
-      "A destination for complete wellness",
-      "A culture of self-love and balance",
-      "Excellence in every experience",
-    ],
-    variant: "vision",
-  },
-];
+const missionVisionContent = spaContentData.missionVision.aboutPage;
+const cardData = missionVisionContent.cards;
+const missionVisionIcons: Record<string, LucideIcon> = { Target, Eye };
 
 export default function MissionVision() {
   return (
@@ -80,23 +55,22 @@ export default function MissionVision() {
             className="inline-flex items-center gap-2 rounded-full border border-[#E8C5C5]/60 bg-[#F8EFE8] px-4 py-2 text-[11px] font-bold tracking-[1.5px] text-[#79545B]"
           >
             <Sparkles size={13} className="text-[#ff3f5d]" />
-            WHAT DRIVES US
+            {missionVisionContent.eyebrow}
           </motion.span>
 
           <motion.h2
             variants={fadeUp}
             className="mt-5 text-[34px] font-semibold leading-[1.2] tracking-[-1.5px] text-[#332629] sm:text-5xl lg:text-[52px]"
           >
-            Our Mission & <span className="text-[#ff3f5d]">Vision</span>
+            {missionVisionContent.titleFirst}{" "}
+            <span className="text-[#ff3f5d]">{missionVisionContent.titleHighlight}</span>
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
             className="mx-auto mt-5 max-w-[590px] text-[13px] leading-[1.9] text-[#A79589] sm:text-[15px]"
           >
-            More than just a spa, we are a destination for relaxation,
-            rejuvenation and meaningful self-care. Discover the values that
-            inspire everything we do.
+            {missionVisionContent.description}
           </motion.p>
         </motion.div>
 
@@ -117,8 +91,8 @@ export default function MissionVision() {
               {/* Main Image */}
               <div className="group relative h-[430px] overflow-hidden rounded-[25px] bg-[#F8EFE8] sm:h-[510px] lg:h-[570px]">
                 <Image
-                  src="/images/about-main.jpg"
-                  alt="Luxury spa wellness and relaxation experience"
+                  src={missionVisionContent.image}
+                  alt={missionVisionContent.imageAlt}
                   fill
                   priority={false}
                   sizes="(max-width: 1024px) 100vw, 45vw"
@@ -133,17 +107,16 @@ export default function MissionVision() {
                     <Sparkles size={16} className="text-[#E8C5C5]" />
 
                     <span className="text-[10px] font-semibold uppercase tracking-[2px] text-white/85">
-                      The Revoza Experience
+                      {missionVisionContent.imageEyebrow}
                     </span>
                   </div>
 
                   <h3 className="max-w-[350px] text-[26px] font-medium leading-[1.3] sm:text-[32px]">
-                    Your wellness is our greatest purpose.
+                    {missionVisionContent.imageTitle}
                   </h3>
 
                   <p className="mt-3 max-w-[340px] text-[12px] leading-[1.8] text-white/75">
-                    Every treatment is designed with care, comfort and your
-                    well-being in mind.
+                    {missionVisionContent.imageDescription}
                   </p>
                 </div>
               </div>
@@ -164,11 +137,11 @@ export default function MissionVision() {
 
                 <div>
                   <h4 className="text-[14px] font-bold text-[#79545B]">
-                    Self-care first
+                    {missionVisionContent.badgeTitle}
                   </h4>
 
                   <p className="mt-1 text-[10px] text-[#A79589]">
-                    Relax · Restore · Rejuvenate
+                    {missionVisionContent.badgeDescription}
                   </p>
                 </div>
               </motion.div>
@@ -183,11 +156,11 @@ export default function MissionVision() {
 
           <div className="flex flex-col gap-5 sm:gap-6">
             {cardData.map((item, index) => {
-              const Icon = item.icon;
+              const Icon = missionVisionIcons[item.icon];
 
               return (
                 <motion.div
-                  key={item.id}
+                  key={index}
                   initial={{ opacity: 0, x: 45 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
@@ -219,9 +192,9 @@ export default function MissionVision() {
                   </p>
 
                   <div className="relative mt-5 grid gap-3 sm:grid-cols-2">
-                    {item.points.map((point, i) => (
+                    {item.points.map((point, index) => (
                       <div
-                        key={i}
+                        key={index}
                         className="flex items-start gap-2 text-[11px] font-medium text-[#79545B] sm:text-[12px]"
                       >
                         <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#F8EFE8] text-[#ff3f5d] transition-colors duration-300 group-hover:bg-[#ff3f5d] group-hover:text-white">

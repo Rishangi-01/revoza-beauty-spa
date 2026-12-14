@@ -2,7 +2,6 @@ import About from "@/components/home/About";
 import BlogSection from "@/components/home/BlogSection";
 import ContactSection from "@/components/home/ContactSection";
 import FaqsSection from "@/components/home/FaqsSection";
-import GallerySection from "@/components/home/GallerySection";
 import Hero from "@/components/home/Hero";
 import OurServices from "@/components/home/OurServices";
 import OurTeamSection from "@/components/home/OurTeamSection";
@@ -17,7 +16,6 @@ export default function Home() {
       <OurServices />
       <WhyChooseUsSection />
       <OurTeamSection />
-      <GallerySection />
       <BlogSection />
       <FaqsSection />
       <ContactSection />

@@ -5,6 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { spaContentData } from "@/data";
+
+const heroContent = spaContentData.home.hero;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 35 },
@@ -22,8 +25,8 @@ export default function Hero() {
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
-          src="/images/hero-bg-image-royal.jpg"
-          alt="Relaxing spa massage experience"
+          src={heroContent.desktopImage}
+          alt={heroContent.desktopImageAlt}
           fill
           priority
           sizes="100vw"
@@ -54,7 +57,7 @@ export default function Hero() {
           <motion.div variants={fadeUp}>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[11px] font-semibold tracking-wide text-white backdrop-blur-md sm:text-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#d66775]" />
-              Premium Spa Experience
+              {heroContent.eyebrow}
             </span>
           </motion.div>
 
@@ -62,9 +65,9 @@ export default function Hero() {
             variants={fadeUp}
             className="mt-6 max-w-[700px] text-[42px] font-semibold leading-[1.12] tracking-[-1.8px] text-white sm:text-5xl md:text-6xl lg:text-[58px]"
           >
-            Relax refresh and restore{" "}
+            {heroContent.titleFirst}{" "}
             <span className="text-white">
-              your natural energy
+              {heroContent.titleSecond} {heroContent.titleHighlight}
             </span>
           </motion.h1>
 
@@ -72,9 +75,7 @@ export default function Hero() {
             variants={fadeUp}
             className="mt-6 max-w-[570px] text-sm leading-7 text-white/80 sm:text-base"
           >
-            We offer a peaceful escape where expert therapists
-            and natural therapies come together to provide
-            complete relaxation and revitalization.
+            {heroContent.description}
           </motion.p>
 
           <motion.div
@@ -87,13 +88,13 @@ export default function Hero() {
             className="mt-8 flex flex-wrap items-center gap-5"
           >
             <Link
-              href="/services"
+              href={heroContent.buttonHref}
               className="items-center gap-3 rounded-full border border-white/15 bg-white/10 py-1.5 pl-1.5 pr-4 text-[13px] font-semibold text-white transition-all duration-300 hover:bg-[#d66775] hover:shadow-[0_5px_25px_rgba(187,147,86,0.35)] sm:flex"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#302b20] transition-transform duration-300 group-hover:rotate-45">
                 <ArrowUpRight size={20} />
               </span>
-              View All Services
+              {heroContent.buttonLabel}
             </Link>
           </motion.div>
         </motion.div>

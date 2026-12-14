@@ -4,51 +4,10 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Sparkles, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { PiFlowerLotusDuotone } from "react-icons/pi";
+import { spaContentData } from "@/data";
 
-interface FAQItem {
-  id: string;
-  question: string;
-  answer: string;
-  category: string;
-}
-
-const faqs: FAQItem[] = [
-  {
-    id: "first-visit",
-    category: "Experience",
-    question: "What should I expect during my first spa visit?",
-    answer:
-      "During your first visit, our team will welcome you with a warm herbal infusion and guide you through our private sanctuary facilities. A dedicated therapist will briefly discuss your wellness goals and tailor treatments that suit your exact preferences.",
-  },
-  {
-    id: "advance-booking",
-    category: "Reservations",
-    question: "Do I need to book an appointment in advance?",
-    answer:
-      "We strongly recommend reserving your sanctuary session at least 48 hours in advance—especially for weekend rituals and couples' suites—to ensure your preferred therapist and treatment time are exclusively held for you.",
-  },
-  {
-    id: "what-to-wear",
-    category: "Preparation",
-    question: "What should I wear during a spa treatment?",
-    answer:
-      "Come in whatever feels most effortless. Upon arrival, you will be provided with a plush organic cotton robe, cushioned slippers, and disposable undergarments. Throughout every treatment, your therapist uses expert draping techniques for complete comfort and privacy.",
-  },
-  {
-    id: "arrival-time",
-    category: "Timing",
-    question: "How early should I arrive for my appointment?",
-    answer:
-      "Please arrive 20 to 30 minutes prior to your scheduled treatment. This allows unhurried time to unwind in our aromatherapy relaxation lounge, enjoy the steam suite, and transition calmly before your session begins.",
-  },
-  {
-    id: "natural-products",
-    category: "Formulations",
-    question: "Are your spa products natural and safe for the skin?",
-    answer:
-      "Yes. Every elixir, botanical oil, and clay mask is 100% cruelty-free, dermatologically tested, and crafted from cold-pressed organic botanicals—free from parabens, synthetic fragrances, and harsh sulfates, making them gentle even for sensitive skin.",
-  },
-];
+const faqContent = spaContentData.home.faqs;
+const faqs = faqContent.items;
 
 // Custom smooth luxury easing curve
 const luxuryEase = [0.22, 1, 0.36, 1] as const;
@@ -104,7 +63,7 @@ export default function FaqsSection() {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#ff3f5d]" />
               </span>
               <span className="text-xs font-semibold tracking-wider uppercase text-[#79545B]">
-                Frequently Asked Questions
+                {faqContent.badge}
               </span>
             </motion.div>
 
@@ -116,9 +75,9 @@ export default function FaqsSection() {
               transition={{ duration: 0.75, delay: 0.1, ease: luxuryEase }}
               className="mt-6 font-serif text-4xl font-semibold leading-[1.12] tracking-tight text-[#79545B] sm:text-4xl"
             >
-              Everything you need to know{" "}
+              {faqContent.heading}{" "}
               <span className="relative inline-block italic font-normal text-[#ff3f5d]">
-                before experience
+                {faqContent.highlight}
                 <motion.span
                   initial={{ scaleX: 0 }}
                   whileInView={{ scaleX: 1 }}
@@ -144,8 +103,8 @@ export default function FaqsSection() {
                 <motion.img
                   whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.8, ease: luxuryEase }}
-                  src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=85"
-                  alt="Relaxing spa head massage with warm candlelight"
+                  src={faqContent.image}
+                  alt={faqContent.imageAlt}
                   className="h-[290px] w-full object-cover sm:h-[330px]"
                 />
               </div>
@@ -168,12 +127,12 @@ export default function FaqsSection() {
               }}
               className="space-y-4"
             >
-              {faqs.map((faq, idx) => {
-                const isOpen = openIndex === idx;
+              {faqs.map((faq, index) => {
+                const isOpen = openIndex === index;
 
                 return (
                   <motion.div
-                    key={faq.id}
+                    key={index}
                     variants={{
                       hidden: { opacity: 0, y: 22 },
                       visible: {
@@ -203,7 +162,7 @@ export default function FaqsSection() {
 
                     <button
                       type="button"
-                      onClick={() => toggleItem(idx)}
+                      onClick={() => toggleItem(index)}
                       aria-expanded={isOpen}
                       className="flex w-full items-center justify-between gap-4 px-6 py-3 text-left sm:px-7 sm:py-3 focus:outline-none"
                     >

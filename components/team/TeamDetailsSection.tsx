@@ -19,34 +19,7 @@ import {
 
 import { GiLotus } from "react-icons/gi";
 import { FaInstagram, FaFacebook, FaLinkedin } from "react-icons/fa6"
-
-const teamMember = {
-  name: "Aarohi Deshmukh",
-  role: "Lead Holistic Esthetician",
-  experience: "12+ Years of Experience",
-  certification: "CIDESCO Certified",
-  location: "Revoza Wellness Studio",
-  image: "/images/olivia-bennett.webp",
-
-  description:
-    "With over 12 years of experience in holistic skincare and wellness, Aarohi believes that true beauty begins with balance, care and connection. Her approach combines professional skincare expertise with calming botanical rituals to create personalized experiences for every guest.",
-
-  secondDescription:
-    "Passionate about natural skin renewal and mindful wellness, she specializes in botanical sculpting, lymphatic facial techniques and restorative treatments. Her attention to detail and warm approach help every guest feel comfortable, confident and cared for.",
-
-  specialties: [
-    "Botanical Sculpting",
-    "Lymphatic Facial Therapy",
-    "Organic Skin Renewal",
-    "Holistic Wellness Rituals",
-  ],
-
-  achievements: [
-    "CIDESCO Certified Esthetician",
-    "Advanced Holistic Skincare Training",
-    "Specialist in Botanical Facial Rituals",
-  ],
-};
+import { spaContentData } from "@/data";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 35 },
@@ -61,6 +34,8 @@ const fadeUp = {
 };
 
 export default function TeamDetailsSection() {
+  const teamMember = spaContentData.teamPage.detail;
+
   return (
     <section
       id="team-details"
@@ -77,7 +52,7 @@ export default function TeamDetailsSection() {
       <div
         className="pointer-events-none absolute right-0 top-10 -z-10 hidden h-[400px] w-[250px] bg-contain bg-right-top bg-no-repeat opacity-[0.13] lg:block"
         style={{
-          backgroundImage: "url('/images/flower-decoration.png')",
+          backgroundImage: `url('${teamMember.decorationImage}')`,
         }}
       />
 
@@ -135,11 +110,11 @@ export default function TeamDetailsSection() {
 
               <div>
                 <p className="text-xl font-bold text-[#79545B]">
-                  12+
+                  {teamMember.experienceValue}
                 </p>
 
                 <p className="text-[10px] font-medium text-[#A79589]">
-                  Years Experience
+                  {teamMember.experienceLabel}
                 </p>
               </div>
             </motion.div>
@@ -161,11 +136,11 @@ export default function TeamDetailsSection() {
 
               <div>
                 <p className="text-sm font-semibold text-[#79545B]">
-                  Certified Expert
+                  {teamMember.certificationBadgeTitle}
                 </p>
 
                 <p className="mt-1 text-[10px] text-[#A79589]">
-                  Professional Wellness Care
+                  {teamMember.certificationBadgeDescription}
                 </p>
               </div>
             </motion.div>
@@ -230,13 +205,13 @@ export default function TeamDetailsSection() {
             <div className="mt-9">
               <h3 className="mb-5 flex items-center gap-2 text-base font-semibold text-[#79545B]">
                 <Sparkles size={17} className="text-[#ff3f5d]" />
-                Areas of Expertise
+                {teamMember.specialtiesTitle}
               </h3>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {teamMember.specialties.map((item, index) => (
                   <motion.div
-                    key={item}
+                    key={index}
                     initial={{ opacity: 0, x: 15 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -266,7 +241,7 @@ export default function TeamDetailsSection() {
               {/* CTA */}
 
               <motion.a
-                href="/contact-us"
+                href={teamMember.contactHref}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#ff3f5d] py-2 pl-2 pr-6 text-sm font-semibold text-white shadow-lg shadow-[#ff3f5d]/15 transition-all duration-300 hover:bg-[#79545B]"
@@ -275,7 +250,7 @@ export default function TeamDetailsSection() {
                   <ArrowUpRight size={19} />
                 </span>
 
-                Book a Consultation
+                {teamMember.bookLabel}
               </motion.a>
 
             </div>

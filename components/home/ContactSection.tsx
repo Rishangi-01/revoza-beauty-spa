@@ -19,33 +19,9 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { FaFacebook, FaInstagram } from "react-icons/fa6";
+import { spaContentData } from "@/data";
 
-const contactDetails = [
-  {
-    icon: MapPin,
-    title: "Visit Our Spa",
-    value: "Your Spa Address, New Delhi, India",
-    link: "#contact-us",
-  },
-  {
-    icon: Phone,
-    title: "Call Us Anytime",
-    value: "+91 98765 43210",
-    link: "tel:+919876543210",
-  },
-  {
-    icon: Mail,
-    title: "Email Address",
-    value: "hello@revozaspa.com",
-    link: "mailto:hello@revozaspa.com",
-  },
-  {
-    icon: Clock,
-    title: "Opening Hours",
-    value: "Mon - Sun | 9:00 AM - 9:00 PM",
-    link: "#contact-us",
-  },
-];
+const contactContent = spaContentData.contact;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -61,6 +37,11 @@ const fadeUp = {
 
 export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
+  const [minimumDate, setMinimumDate] = useState("");
+
+  const setTodayAsMinimumDate = () => {
+    setMinimumDate(new Date().toISOString().split("T")[0]);
+  };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -80,7 +61,7 @@ export default function ContactSection() {
         className="absolute inset-0 -z-20 bg-cover bg-center"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=2000&q=90')",
+            `url('${contactContent.backgroundImage}')`,
         }}
       />
       {/* DECORATIVE BACKGROUND */}
@@ -128,7 +109,7 @@ export default function ContactSection() {
               <div className="mb-8">
 
                 <h3 className="mt-3 text-3xl font-semibold text-[#ff3f5d] sm:text-4xl">
-                  Let's connect.
+                  {contactContent.formTitle}
                 </h3>
               </div>
 
@@ -143,13 +124,11 @@ export default function ContactSection() {
                   </div>
 
                   <h3 className="mt-6 text-2xl font-semibold text-[#79545B]">
-                    Thank You!
+                    {contactContent.successTitle}
                   </h3>
 
                   <p className="mt-3 max-w-sm text-sm leading-7 text-[#A79589]">
-                    Your form has been submitted in the frontend.
-                    Connect your backend to send and receive
-                    real appointment enquiries.
+                    {contactContent.successDescription}
                   </p>
 
                   <button
@@ -157,7 +136,7 @@ export default function ContactSection() {
                     onClick={() => setSubmitted(false)}
                     className="mt-7 rounded-full bg-[#79545B] px-7 py-3 text-sm text-white transition hover:bg-[#ff3f5d]"
                   >
-                    Send Another Enquiry
+                    {contactContent.sendAnotherLabel}
                   </button>
                 </motion.div>
               ) : (
@@ -172,7 +151,7 @@ export default function ContactSection() {
                         htmlFor="contact-name"
                         className="mb-2.5 block text-xs font-semibold text-[#79545B]"
                       >
-                        Your Name *
+                        {contactContent.nameLabel}
                       </label>
 
                       <input
@@ -180,7 +159,7 @@ export default function ContactSection() {
                         name="name"
                         type="text"
                         required
-                        placeholder="Enter your name"
+                        placeholder={contactContent.namePlaceholder}
                         className="w-full rounded-xl border border-[#E8C5C5] bg-white px-4 py-3 text-sm text-[#79545B] outline-none transition-all duration-300 placeholder:text-[#A79589]/70 hover:border-[#C98F98] focus:border-[#ff3f5d] focus:ring-4 focus:ring-[#ff3f5d]/10"
                       />
                     </div>
@@ -192,7 +171,7 @@ export default function ContactSection() {
                         htmlFor="contact-phone"
                         className="mb-2.5 block text-xs font-semibold text-[#79545B]"
                       >
-                        Phone Number *
+                        {contactContent.phoneLabel}
                       </label>
 
                       <input
@@ -200,7 +179,7 @@ export default function ContactSection() {
                         name="phone"
                         type="tel"
                         required
-                        placeholder="+91 Enter number"
+                        placeholder={contactContent.phonePlaceholder}
                         className="w-full rounded-xl border border-[#E8C5C5] bg-white px-4 py-3 text-sm text-[#79545B] outline-none transition-all duration-300 placeholder:text-[#A79589]/70 hover:border-[#C98F98] focus:border-[#ff3f5d] focus:ring-4 focus:ring-[#ff3f5d]/10"
                       />
                     </div>
@@ -212,7 +191,7 @@ export default function ContactSection() {
                         htmlFor="contact-email"
                         className="mb-2.5 block text-xs font-semibold text-[#79545B]"
                       >
-                        Email Address *
+                        {contactContent.emailLabel}
                       </label>
 
                       <input
@@ -220,7 +199,7 @@ export default function ContactSection() {
                         name="email"
                         type="email"
                         required
-                        placeholder="Enter your email"
+                        placeholder={contactContent.emailPlaceholder}
                         className="w-full rounded-xl border border-[#E8C5C5] bg-white px-4 py-3 text-sm text-[#79545B] outline-none transition-all duration-300 placeholder:text-[#A79589]/70 hover:border-[#C98F98] focus:border-[#ff3f5d] focus:ring-4 focus:ring-[#ff3f5d]/10"
                       />
                     </div>
@@ -232,7 +211,7 @@ export default function ContactSection() {
                         htmlFor="contact-service"
                         className="mb-2.5 block text-xs font-semibold text-[#79545B]"
                       >
-                        Select Service *
+                        {contactContent.serviceLabel}
                       </label>
 
                       <select
@@ -243,15 +222,11 @@ export default function ContactSection() {
                         className="w-full appearance-none rounded-xl border border-[#E8C5C5] bg-white px-4 py-4 text-sm text-[#79545B] outline-none transition-all duration-300 hover:border-[#C98F98] focus:border-[#ff3f5d] focus:ring-4 focus:ring-[#ff3f5d]/10"
                       >
                         <option value="" disabled>
-                          Choose a service
+                          {contactContent.subjectPlaceholder}
                         </option>
-                        <option>Swedish Massage</option>
-                        <option>Deep Tissue Massage</option>
-                        <option>Aromatherapy</option>
-                        <option>Facial Treatment</option>
-                        <option>Body Wellness</option>
-                        <option>Hot Stone Therapy</option>
-                        <option>Other</option>
+                        {contactContent.serviceOptions.map((service, index) => (
+                          <option key={index}>{service}</option>
+                        ))}
                       </select>
                     </div>
 
@@ -262,7 +237,7 @@ export default function ContactSection() {
                         htmlFor="contact-date"
                         className="mb-2.5 block text-xs font-semibold text-[#79545B]"
                       >
-                        Preferred Date *
+                        {contactContent.dateLabel}
                       </label>
 
                       <input
@@ -270,7 +245,8 @@ export default function ContactSection() {
                         name="date"
                         type="date"
                         required
-                        min={new Date().toISOString().split("T")[0]}
+                        min={minimumDate || undefined}
+                        onFocus={setTodayAsMinimumDate}
                         className="w-full rounded-xl border border-[#E8C5C5] bg-white px-4 py-3 text-sm text-[#79545B] outline-none transition-all duration-300 hover:border-[#C98F98] focus:border-[#ff3f5d] focus:ring-4 focus:ring-[#ff3f5d]/10"
                       />
                     </div>
@@ -282,7 +258,7 @@ export default function ContactSection() {
                         htmlFor="contact-time"
                         className="mb-2.5 block text-xs font-semibold text-[#79545B]"
                       >
-                        Preferred Time
+                        {contactContent.timeLabel}
                       </label>
 
                       <select
@@ -292,14 +268,11 @@ export default function ContactSection() {
                         className="w-full rounded-xl border border-[#E8C5C5] bg-white px-4 py-3 text-sm text-[#79545B] outline-none transition-all duration-300 hover:border-[#C98F98] focus:border-[#ff3f5d] focus:ring-4 focus:ring-[#ff3f5d]/10"
                       >
                         <option value="" disabled>
-                          Choose time
+                          {contactContent.timePlaceholder}
                         </option>
-                        <option>09:00 AM - 11:00 AM</option>
-                        <option>11:00 AM - 01:00 PM</option>
-                        <option>01:00 PM - 03:00 PM</option>
-                        <option>03:00 PM - 05:00 PM</option>
-                        <option>05:00 PM - 07:00 PM</option>
-                        <option>07:00 PM - 09:00 PM</option>
+                        {contactContent.timeOptions.map((time, index) => (
+                          <option key={index}>{time}</option>
+                        ))}
                       </select>
                     </div>
 
@@ -310,14 +283,14 @@ export default function ContactSection() {
                         htmlFor="contact-message"
                         className="mb-2.5 block text-xs font-semibold text-[#79545B]"
                       >
-                        Your Message
+                        {contactContent.messageLabel}
                       </label>
 
                       <textarea
                         id="contact-message"
                         name="message"
                         rows={4}
-                        placeholder="Tell us about your requirements..."
+                        placeholder={contactContent.messagePlaceholder}
                         className="w-full resize-none rounded-xl border border-[#E8C5C5] bg-white px-4 py-4 text-sm text-[#79545B] outline-none transition-all duration-300 placeholder:text-[#A79589]/70 hover:border-[#C98F98] focus:border-[#ff3f5d] focus:ring-4 focus:ring-[#ff3f5d]/10"
                       />
                     </div>
@@ -332,7 +305,7 @@ export default function ContactSection() {
                     whileTap={{ scale: 0.97 }}
                     className="group mt-5 flex w-full items-center justify-center gap-3 rounded-full bg-[#ff3f5d] px-7 py-3 text-sm font-semibold text-white shadow-[0_10px_25px_rgba(255,63,93,0.2)] transition-all duration-500 hover:bg-[#79545B] hover:shadow-[0_12px_30px_rgba(121,84,91,0.2)]"
                   >
-                    Send Your Enquiry
+                    {contactContent.submitLabel}
 
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 transition-all duration-500 group-hover:rotate-45 group-hover:bg-white group-hover:text-[#79545B]">
                       <ArrowUpRight size={18} />

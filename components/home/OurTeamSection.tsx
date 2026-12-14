@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { Suspense, useRef } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -18,98 +18,14 @@ import { GiLotus } from "react-icons/gi";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
+import { spaContentData } from "@/data";
 
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
-interface TeamMember {
-  id: string;
-  name: string;
-  role: string;
-  specialty: string;
-  experience: string;
-  certification: string;
-  image: string;
-  bio: string;
-  socials: {
-    instagram?: string;
-    linkedin?: string;
-  };
-}
-
-const TEAM_MEMBERS: TeamMember[] = [
-  {
-    id: "01",
-    name: "Aarohi Deshmukh",
-    role: "Lead Holistic Esthetician",
-    specialty: "Botanical Sculpting & Lymphatic Facials",
-    experience: "12+ Yrs",
-    certification: "CIDESCO Certified",
-    image: "/images/emily-carter.webp",
-    bio: "Specializes in organic cellular renewal and non-invasive facial contour rituals.",
-    socials: {
-      instagram: "#",
-      linkedin: "#",
-    },
-  },
-  {
-    id: "02",
-    name: "Nandini Verma",
-    role: "Senior Ayurveda Specialist",
-    specialty: "Abhyanga & Warm Herbal Compress",
-    experience: "14+ Yrs",
-    certification: "BAMS Holistic",
-    image: "/images/olivia-bennett.webp",
-    bio: "Blends classical Ayurvedic marma therapy with modern deep-relaxation bodywork.",
-    socials: {
-      instagram: "#",
-      linkedin: "#",
-    },
-  },
-  {
-    id: "03",
-    name: "Kavya Menon",
-    role: "Master Aromatherapist",
-    specialty: "Custom Essential Oil Blending",
-    experience: "9+ Yrs",
-    certification: "NAHA Clinical",
-    image: "/images/daniel-brooks.webp",
-    bio: "Formulates bespoke botanical infusions tailored to nervous system restoration.",
-    socials: {
-      instagram: "#",
-      linkedin: "#",
-    },
-  },
-  {
-    id: "04",
-    name: "Rhea Malhotra",
-    role: "Deep Tissue & Reflexology Lead",
-    specialty: "Myofascial Release & Hot Stone",
-    experience: "11+ Yrs",
-    certification: "ITEC Master",
-    image: "/images/andrew-mitchell.webp",
-    bio: "Focuses on chronic tension relief, postural alignment, and restorative circulation.",
-    socials: {
-      instagram: "#",
-      linkedin: "#",
-    },
-  },
-  {
-    id: "05",
-    name: "Rhea Malhotra",
-    role: "Deep Tissue & Reflexology Lead",
-    specialty: "Myofascial Release & Hot Stone",
-    experience: "11+ Yrs",
-    certification: "ITEC Master",
-    image: "/images/andrew-mitchell.webp",
-    bio: "Focuses on chronic tension relief, postural alignment, and restorative circulation.",
-    socials: {
-      instagram: "#",
-      linkedin: "#",
-    },
-  },
-];
+const teamContent = spaContentData.home.team;
+const TEAM_MEMBERS = teamContent.members;
 
 export default function OurTeamSection() {
   const swiperRef = useRef<SwiperType | null>(null);
@@ -140,13 +56,11 @@ export default function OurTeamSection() {
             {/* Pill Tag */}
             <div className="inline-flex items-center gap-2 rounded-full border border-[#E8C5C5] bg-[#FFFFFF] px-4 py-1.5 text-xs font-medium tracking-wide text-[#ff3f5d] shadow-2xs mb-5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#ff3f5d]" />
-              Our Experts
+              {teamContent.eyebrow}
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.15] tracking-tight text-[#2B1E20]">
-              Meet our dedicated{" "}
-              <span className="text-[#ff3f5d] font-normal">wellness</span>{" "}
-              <span className="text-[#ff3f5d]">specialists</span>
+              {teamContent.title}
             </h2>
           </motion.div>
 
@@ -158,9 +72,7 @@ export default function OurTeamSection() {
             className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-5"
           >
             <p className="text-sm sm:text-base leading-relaxed text-[#A79589] max-w-md lg:text-right">
-              Our certified therapists and holistic practitioners bring years of
-              intuitive touch, botanical mastery, and personalized care to every
-              session.
+              {teamContent.description}
             </p>
 
             <div className="flex items-center gap-3">
@@ -168,7 +80,7 @@ export default function OurTeamSection() {
                 <button
                   type="button"
                   onClick={() => swiperRef.current?.slidePrev()}
-                  aria-label="Previous team member"
+                  aria-label={teamContent.previousLabel}
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E8C5C5] bg-[#FFFFFF] text-[#ff3f5d] transition-all duration-300 hover:border-[#ff3f5d] hover:bg-[#ff3f5d] hover:text-[#FFFFFF] cursor-pointer"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -176,7 +88,7 @@ export default function OurTeamSection() {
                 <button
                   type="button"
                   onClick={() => swiperRef.current?.slideNext()}
-                  aria-label="Next team member"
+                  aria-label={teamContent.nextLabel}
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E8C5C5] bg-[#FFFFFF] text-[#ff3f5d] transition-all duration-300 hover:border-[#ff3f5d] hover:bg-[#ff3f5d] hover:text-[#FFFFFF] cursor-pointer"
                 >
                   <ChevronRight className="h-4 w-4" />
@@ -184,35 +96,36 @@ export default function OurTeamSection() {
               </div>
 
               <a
-                href="#book-specialist"
+                href={teamContent.buttonHref}
                 className="group inline-flex items-center gap-3 rounded-full bg-[#ff3f5d] pl-2 pr-6 py-2 text-sm font-medium text-[#FFFFFF] transition-all duration-300 hover:bg-[#79545B] shadow-xs"
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#ff3f5d] transition-transform duration-300 group-hover:rotate-45 group-hover:text-[#79545B]">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
-                <span>Book a Specialist</span>
+                <span>{teamContent.buttonLabel}</span>
               </a>
             </div>
           </motion.div>
         </div>
 
-        <Swiper
-          modules={[Navigation, Pagination, Autoplay]}
-          onBeforeInit={(swiper) => {
-            swiperRef.current = swiper;
-          }}
-          spaceBetween={24}
-          slidesPerView={1}
-          autoplay={{ delay: 2000, disableOnInteraction: true }}
-          breakpoints={{
-            640: { slidesPerView: 2 },
-            1024: { slidesPerView: 3 },
-            1280: { slidesPerView: 4 },
-          }}
-          className="our-team-swiper pb-14 overflow-hidden max-w-[1250px]"
-        >
-          {TEAM_MEMBERS.map((member, index) => (
-            <SwiperSlide key={member.id} className="h-auto">
+        <Suspense fallback={<div className="min-h-[460px]" />}>
+          <Swiper
+            modules={[Navigation, Pagination, Autoplay]}
+            onBeforeInit={(swiper) => {
+              swiperRef.current = swiper;
+            }}
+            spaceBetween={24}
+            slidesPerView={1}
+            autoplay={{ delay: 2000, disableOnInteraction: true }}
+            breakpoints={{
+              640: { slidesPerView: 2 },
+              1024: { slidesPerView: 3 },
+              1280: { slidesPerView: 4 },
+            }}
+            className="our-team-swiper pb-14 overflow-hidden max-w-[1250px]"
+          >
+            {TEAM_MEMBERS.map((member, index) => (
+              <SwiperSlide key={index} className="h-auto">
               <motion.article
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -251,9 +164,10 @@ export default function OurTeamSection() {
                   </div>
                 </div>
               </motion.article>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </Suspense>
       </div>
 
       {/* Custom Swiper Pagination Styling */}

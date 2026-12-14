@@ -5,6 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronRight, Home } from "lucide-react";
+import { spaContentData } from "@/data";
+
+const pageHero = spaContentData.pageHero;
+const pageTitle = pageHero.titles.about;
+const breadcrumbTitle = pageHero.breadcrumbs.about;
 
 export default function AboutHero() {
   return (
@@ -13,8 +18,8 @@ export default function AboutHero() {
       
       <div className="absolute inset-0">
         <Image
-          src="/images/hero-bg-image-royal.jpg"
-          alt="Relaxing luxury spa massage experience"
+          src={pageHero.image}
+          alt={pageHero.imageAlt}
           fill
           priority
           sizes="100vw"
@@ -50,7 +55,7 @@ export default function AboutHero() {
             transition={{ duration: 0.9, delay: 0.15 }}
             className="text-4xl font-semibold tracking-[-1.5px] text-white sm:text-5xl lg:text-[54px] lg:leading-[1.15]"
           >
-            About us
+            {pageTitle}
           </motion.h1>
 
       
@@ -58,15 +63,15 @@ export default function AboutHero() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.35 }}
-            aria-label="Breadcrumb"
+            aria-label={pageHero.breadcrumbLabel}
             className="mt-3 flex items-center gap-2 text-[12px] font-medium sm:text-[13px]"
           >
             <Link
-              href="/"
+              href={pageHero.homeHref}
               className="flex items-center gap-1.5 text-white/85 transition-colors duration-300 hover:text-[#ff3f5d]"
             >
               <Home size={13} />
-              Home
+              {pageHero.homeLabel}
             </Link>
 
             <ChevronRight
@@ -75,7 +80,7 @@ export default function AboutHero() {
             />
 
             <span className="text-white">
-              About Us
+              {breadcrumbTitle}
             </span>
           </motion.nav>
 

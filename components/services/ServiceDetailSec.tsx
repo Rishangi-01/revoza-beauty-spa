@@ -20,33 +20,12 @@ import {
   MoveUpRight,
   CheckCircle2,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { spaContentData } from "@/data";
 
-const services = [
-  {
-    name: "Aromatherapy Massage",
-    href: "/services/aromatherapy-massage",
-  },
-  {
-    name: "Hot Stone Therapy",
-    href: "/services/hot-stone-therapy",
-  },
-  {
-    name: "Facial Skin Treatment",
-    href: "/services/facial-skin-treatment",
-  },
-  {
-    name: "Swedish Massage",
-    href: "/services/swedish-massage",
-  },
-  {
-    name: "Deep Tissue Massage",
-    href: "/services/deep-tissue-massage",
-  },
-  {
-    name: "Body Scrub & Detox",
-    href: "/services/body-scrub-detox",
-  },
-];
+const serviceDetailContent = spaContentData.serviceDetail.pageSection;
+const services = serviceDetailContent.services;
+const wellnessIcons: Record<string, LucideIcon> = { Heart, Leaf };
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -70,7 +49,7 @@ const stagger = {
 };
 
 export default function ServiceDetailSec() {
-  const activeService = "Deep Tissue Massage";
+  const activeService = serviceDetailContent.activeService;
 
   return (
     <section className="relative overflow-visible bg-[#FFFAF6] py-12 sm:py-16 lg:py-20">
@@ -95,7 +74,7 @@ export default function ServiceDetailSec() {
 
             <div className="flex items-center justify-between bg-[#79545B] px-5 py-4">
               <h3 className="text-[14px] font-semibold text-white">
-                Explore Our Services
+                {serviceDetailContent.sidebarTitle}
               </h3>
 
               <Sparkles size={17} className="text-[#E8C5C5]" />
@@ -108,7 +87,7 @@ export default function ServiceDetailSec() {
 
                 return (
                   <Link
-                    key={service.name}
+                    key={index}
                     href={service.href}
                     className={`group flex items-center justify-between gap-2 border-b border-[#A79589]/20 px-2 py-[15px] transition-all duration-300 last:border-none ${
                       active
@@ -154,8 +133,8 @@ export default function ServiceDetailSec() {
           >
 
             <Image
-              src="/images/about-relax.jpg"
-              alt="Relaxing spa treatment"
+              src={serviceDetailContent.contactImage}
+              alt={serviceDetailContent.contactImageAlt}
               fill
               sizes="(max-width: 1024px) 100vw, 300px"
               className="object-cover transition-transform duration-1000 group-hover:scale-110"
@@ -166,18 +145,17 @@ export default function ServiceDetailSec() {
             <div className="relative z-10 flex min-h-[250px] flex-col p-5">
 
               <h3 className="text-[16px] font-semibold text-white">
-                Contact Us Today!
+                {serviceDetailContent.contactTitle}
               </h3>
 
               <p className="mt-2 max-w-[230px] text-[11px] leading-[1.8] text-white/85">
-                Experience profound relaxation as our expert therapists
-                release tension.
+                {serviceDetailContent.contactDescription}
               </p>
 
               <div className="mt-auto pt-6">
 
                 <Link
-                  href="/contact-us"
+                  href={serviceDetailContent.contactHref}
                   className="group/btn inline-flex items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-[11px] font-bold text-[#79545B] transition-all duration-300 hover:bg-[#ff3f5d] hover:text-white"
                 >
 
@@ -185,7 +163,7 @@ export default function ServiceDetailSec() {
                     <ArrowUpRight size={17} />
                   </span>
 
-                  Contact Us
+                  {serviceDetailContent.contactLabel}
 
                 </Link>
 
@@ -213,8 +191,8 @@ export default function ServiceDetailSec() {
           >
 
             <Image
-              src="/images/about-treatment.jpg"
-              alt="Deep tissue massage spa treatment"
+              src={serviceDetailContent.mainImage}
+              alt={serviceDetailContent.mainImageAlt}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 75vw"
@@ -239,22 +217,14 @@ export default function ServiceDetailSec() {
               variants={fadeUp}
               className="text-[12px] leading-[2] text-[#A79589] sm:text-[13px]"
             >
-              Our Deep Tissue Massage is designed to provide a holistic
-              wellness experience that calms both mind and body. During
-              the session, our expert therapists use a blend of carefully
-              selected essential oils combined with gentle and precise
-              massage techniques to release tension, relieve stress, and
-              improve overall circulation.
+              {serviceDetailContent.introduction[0]}
             </motion.p>
 
             <motion.p
               variants={fadeUp}
               className="text-[12px] leading-[2] text-[#A79589] sm:text-[13px]"
             >
-              The aromatic oils are chosen to suit your personal needs —
-              whether you're looking to relax, energize, or uplift your
-              mood. Beyond physical relaxation, the therapy promotes
-              mental clarity and a deep sense of well-being.
+              {serviceDetailContent.introduction[1]}
             </motion.p>
 
           </motion.div>
@@ -273,19 +243,16 @@ export default function ServiceDetailSec() {
               <div className="flex items-center gap-2">
                 <span className="h-[2px] w-8 rounded-full bg-[#ff3f5d]" />
                 <span className="text-[10px] font-bold tracking-[2px] text-[#ff3f5d]">
-                  THE BENEFITS
+                  {serviceDetailContent.benefitsEyebrow}
                 </span>
               </div>
 
               <h2 className="mt-3 text-[27px] font-semibold leading-tight text-[#30272A] sm:text-[34px]">
-                Our Key Benefits
+                {serviceDetailContent.benefitsTitle}
               </h2>
 
               <p className="mt-3 max-w-[700px] text-[12px] leading-[1.9] text-[#A79589] sm:text-[13px]">
-                At our spa, we focus on providing a holistic wellness
-                experience that goes beyond simple relaxation. Our
-                services are designed to rejuvenate your body, calm
-                your mind, and restore balance to your spirit.
+                {serviceDetailContent.benefitsDescription}
               </p>
 
             </motion.div>
@@ -305,42 +272,28 @@ export default function ServiceDetailSec() {
             <div className="flex items-center gap-2">
               <span className="h-[2px] w-8 rounded-full bg-[#ff3f5d]" />
               <span className="text-[10px] font-bold tracking-[2px] text-[#ff3f5d]">
-                MIND & BODY WELLNESS
+                {serviceDetailContent.wellnessEyebrow}
               </span>
             </div>
 
             <h2 className="mt-3 text-[26px] font-semibold leading-tight text-[#30272A] sm:text-[34px]">
-              Enhanced Emotional Well Being
+              {serviceDetailContent.wellnessTitle}
             </h2>
 
             <p className="mt-4 text-[12px] leading-[2] text-[#A79589] sm:text-[13px]">
-              Our spa treatments go beyond physical relaxation to nurture
-              your mental and emotional health. Through techniques like
-              aromatherapy, massage, and mindfulness-based therapies,
-              we help reduce stress, alleviate anxiety, and elevate your mood.
+              {serviceDetailContent.wellnessDescription}
             </p>
 
           
 
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
 
-              {[
-                {
-                  icon: Heart,
-                  title: "Inner Peace",
-                  text: "Take a moment to reconnect with yourself.",
-                },
-                {
-                  icon: Leaf,
-                  title: "Natural Wellness",
-                  text: "Enjoy thoughtful care and relaxing experiences.",
-                },
-              ].map((item, index) => {
-                const Icon = item.icon;
+              {serviceDetailContent.wellnessPoints.map((item, index) => {
+                const Icon = wellnessIcons[item.icon];
 
                 return (
                   <motion.div
-                    key={item.title}
+                    key={index}
                     whileHover={{ x: 5 }}
                     transition={{ duration: 0.3 }}
                     className="flex items-center gap-4 rounded-[15px] border border-[#E8C5C5]/30 bg-white p-4 shadow-sm"
@@ -355,7 +308,7 @@ export default function ServiceDetailSec() {
                       </h4>
 
                       <p className="mt-1 text-[10px] leading-relaxed text-[#A79589]">
-                        {item.text}
+                        {item.description}
                       </p>
                     </div>
                   </motion.div>

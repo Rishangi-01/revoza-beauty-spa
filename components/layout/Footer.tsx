@@ -23,34 +23,17 @@ import {
 } from "react-icons/pi";
 import Image from "next/image";
 import Link from "next/link";
+import { spaContentData } from "@/data";
+import type { IconType } from "react-icons";
 
 const luxuryEase = [0.22, 1, 0.36, 1] as const;
-
-const footerLinks = {
-  treatments: [
-    { label: "Signature Aromatherapy", href: "#treatments" },
-    { label: "Hot Stone & Deep Tissue", href: "#treatments" },
-    { label: "Botanical Glow Facials", href: "#treatments" },
-    { label: "Couples Private Suites", href: "#treatments" },
-    { label: "Ayurvedic Herbal Rituals", href: "#treatments" },
-  ],
-  sanctuary: [
-    { label: "Our Philosophy", href: "#about" },
-    { label: "Wellness Specialists", href: "#team" },
-    { label: "Gift Vouchers & Memberships", href: "#gift-cards" },
-    { label: "Frequently Asked Questions", href: "#faq" },
-    { label: "Concierge & Reservations", href: "#contact" },
-  ],
+const footerContent = spaContentData.footer;
+const socialIcons: Record<string, IconType> = {
+  PiInstagramLogoDuotone,
+  PiWhatsappLogoDuotone,
+  PiPinterestLogoDuotone,
+  PiFacebookLogoDuotone,
 };
-
-const marqueeKeywords = [
-  "Holistic Serenity",
-  "100% Organic Botanicals",
-  "Private Sanctuary Suites",
-  "Bespoke Aromatherapy",
-  "Mindful Restoration",
-  "Warm Candlelight Rituals",
-];
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -74,8 +57,8 @@ export default function Footer() {
 
        <div className="absolute inset-0 -z-20">
     <Image
-      src="/images/footer-bg.png"
-      alt="Luxury spa footer background"
+      src={footerContent.backgroundImage}
+      alt=""
       fill
       priority
       sizes="100vw"
@@ -86,7 +69,7 @@ export default function Footer() {
       <div
         className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: `url('/images/footer-bg.png')`,
+        backgroundImage: `url('${footerContent.backgroundImage}')`,
         }}
       />
 
@@ -153,13 +136,13 @@ export default function Footer() {
             className="lg:col-span-4"
           >
             <Link
-              href="/"
+              href={spaContentData.navigation.links[0].href}
               className="relative z-50 flex shrink-0 items-center"
-              aria-label="Revoza Logo"
+              aria-label={spaContentData.navigation.homeAriaLabel}
             >
               <Image
-                src="/images/revoza-logo.png"
-                alt="Revoza Logo"
+                src={spaContentData.navigation.logo}
+                alt={spaContentData.navigation.logoAlt}
                 width={170}
                 height={75}
                 priority
@@ -168,23 +151,16 @@ export default function Footer() {
             </Link>
 
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#A79589]">
-              An intimate sanctuary dedicated to slow living, organic botanical
-              alchemy, and deeply restorative bodywork designed to quiet the
-              mind and illuminate the skin.
+              {footerContent.about}
             </p>
 
             {/* Social Media Buttons */}
             <div className="mt-6 flex items-center gap-3">
-              {[
-                { icon: PiInstagramLogoDuotone, label: "Instagram", href: "#" },
-                { icon: PiWhatsappLogoDuotone, label: "WhatsApp", href: "#" },
-                { icon: PiPinterestLogoDuotone, label: "Pinterest", href: "#" },
-                { icon: PiFacebookLogoDuotone, label: "Facebook", href: "#" },
-              ].map((social) => {
-                const Icon = social.icon;
+              {footerContent.socials.map((social, index) => {
+                const Icon = socialIcons[social.icon];
                 return (
                   <motion.a
-                    key={social.label}
+                    key={index}
                     href={social.href}
                     aria-label={social.label}
                     whileHover={{ y: -4, scale: 1.08 }}
@@ -211,17 +187,17 @@ export default function Footer() {
             className="lg:col-span-3"
           >
             <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C5A16D]">
-              Curated Rituals
+              {footerContent.quickLinksTitle}
             </h4>
             <ul className="mt-5 space-y-3">
-              {footerLinks.treatments.map((link) => (
-                <li key={link.label}>
+              {footerContent.quickLinks.map((link, index) => (
+                <li key={index}>
                   <a
                     href={link.href}
                     className="group inline-flex items-center gap-1.5 text-sm text-[#79545B]/85 transition-colors hover:text-[#ff3f5d]"
                   >
                     <span className="h-1 w-0 rounded-full bg-[#ff3f5d] transition-all duration-300 group-hover:w-2.5" />
-                    <span>{link.label}</span>
+                    <span>{link.name}</span>
                   </a>
                 </li>
               ))}
@@ -241,17 +217,17 @@ export default function Footer() {
             className="lg:col-span-2"
           >
             <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C5A16D]">
-              Sanctuary
+              {footerContent.otherLinksTitle}
             </h4>
             <ul className="mt-5 space-y-3">
-              {footerLinks.sanctuary.map((link) => (
-                <li key={link.label}>
+              {footerContent.otherLinks.map((link, index) => (
+                <li key={index}>
                   <a
                     href={link.href}
                     className="group inline-flex items-center gap-1.5 text-sm text-[#79545B]/85 transition-colors hover:text-[#ff3f5d]"
                   >
                     <span className="h-1 w-0 rounded-full bg-[#ff3f5d] transition-all duration-300 group-hover:w-2.5" />
-                    <span>{link.label}</span>
+                    <span>{link.name}</span>
                   </a>
                 </li>
               ))}
@@ -271,44 +247,34 @@ export default function Footer() {
             className="lg:col-span-3"
           >
             <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C5A16D]">
-              Visit Us
+              {footerContent.visitTitle}
             </h4>
             <div className="mt-5 space-y-4 rounded-2xl border border-[#E8C5C5] bg-[#FFFAF6] p-5">
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#ff3f5d]" />
                 <p className="text-xs leading-relaxed text-[#79545B]">
-                  42 Rosewater Promenade,
+                  {footerContent.addressLines[0]}
                   <br />
-                  Serenity District, Suite 200
+                  {footerContent.addressLines[1]}
                 </p>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-[#C5A16D]" />
                 <a
-                  href="tel:+18005550194"
+                  href={footerContent.phoneHref}
                   className="text-xs font-semibold text-[#79545B] transition-colors hover:text-[#ff3f5d]"
                 >
-                  +1 (800) 555-0194
+                  {footerContent.phone}
                 </a>
-              </div>
-              <div className="flex items-start gap-3">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#C98F98]" />
-                <p className="text-xs leading-relaxed text-[#A79589]">
-                  Daily: 9:00 AM – 9:00 PM
-                  <br />
-                  <span className="text-[#79545B]">
-                    Twilight Hours Fri–Sat till 10 PM
-                  </span>
-                </p>
               </div>
 
               <motion.a
-                href="#contact"
+                href={footerContent.bookHref}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
                 className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#79545B] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#ff3f5d]"
               >
-                Book Your Escape
+                {footerContent.bookLabel}
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </motion.a>
             </div>
@@ -318,20 +284,21 @@ export default function Footer() {
         {/* 4. BOTTOM LEGAL & BACK-TO-TOP BAR */}
         <div className="flex flex-col items-center justify-between gap-4 py-8 text-xs text-[#A79589] sm:flex-row">
           <p className="flex items-center gap-1.5">
-            © {new Date().getFullYear()} Velour Botanical Spa. Crafted with{" "}
-            <Heart className="h-3.5 w-3.5 fill-[#ff3f5d] text-[#ff3f5d]" /> for
-            mindful serenity.
+            {footerContent.copyrightName}
+            <a href={footerContent.copyrightHref} className="font-semibold text-[#ff3f5d]">
+              {footerContent.copyrightSuffix}
+            </a>
           </p>
 
           <div className="flex flex-wrap items-center gap-6">
             <a
-              href="/privacy-policy"
+              href={footerContent.privacyHref}
               className="transition-colors hover:text-[#79545B]"
             >
-              Privacy Policy
+              {footerContent.privacyLabel}
             </a>
-            <a href="/terms-and-conditions" className="transition-colors hover:text-[#79545B]">
-              Terms & Conditions
+            <a href={footerContent.termsHref} className="transition-colors hover:text-[#79545B]">
+              {footerContent.termsLabel}
             </a>
 
             {/* Animated Scroll-to-Top Pill */}
@@ -340,10 +307,10 @@ export default function Footer() {
               onClick={scrollToTop}
               whileHover={{ y: -3, scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              aria-label="Scroll back to top"
+              aria-label={footerContent.backToTopLabel}
               className="inline-flex items-center gap-1.5 rounded-full border border-[#C98F98] bg-[#FFFFFF] px-3.5 py-1.5 font-semibold text-[#79545B] shadow-2xs transition-colors hover:border-[#ff3f5d] hover:bg-[#ff3f5d] hover:text-[#FFFFFF]"
             >
-              Top
+              {footerContent.topLabel}
               <ArrowUp className="h-3.5 w-3.5" />
             </motion.button>
           </div>

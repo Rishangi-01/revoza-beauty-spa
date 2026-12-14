@@ -9,11 +9,9 @@ import {
   Asterisk,
   Phone,
 } from "lucide-react";
+import { spaContentData } from "@/data";
 
-const features = [
-  "Spa treatments designed to relax your body and mind.",
-  "A peaceful environment combined with expert care.",
-];
+const aboutContent = spaContentData.home.about;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 35 },
@@ -62,9 +60,9 @@ export default function About() {
             variants={fadeUp}
             className="mt-5 max-w-[590px] text-[36px] font-semibold leading-[1.15] tracking-[-1.5px] text-[#292321] sm:text-5xl lg:text-[52px]"
           >
-            Bringing our, relaxation and{" "}
+            {aboutContent.titleFirst}{" "}
             <span className="text-[#ff3f5d]">
-              care together
+              {aboutContent.titleHighlight}
             </span>
           </motion.h2>
 
@@ -73,10 +71,7 @@ export default function About() {
             variants={fadeUp}
             className="mt-5 max-w-[560px] text-[14px] leading-[1.9] text-[#82756E] sm:text-[15px]"
           >
-            We are passionate about helping people achieve a
-            healthier and more balanced life style through
-            professional spa treatments and holistic our therapies.
-            Through personalized spa treatments.
+            {aboutContent.description}
           </motion.p>
 
           
@@ -84,7 +79,7 @@ export default function About() {
             variants={fadeUp}
             className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6"
           >
-            {features.map((feature, index) => (
+            {aboutContent.features.map((feature, index) => (
               <div
                 key={index}
                 className="group flex items-start gap-2.5"
@@ -109,21 +104,21 @@ export default function About() {
           >
             <div className="pr-4 sm:pr-7">
               <h3 className="text-3xl font-bold tracking-tight text-[#292321] sm:text-[34px]">
-                100<span className="text-[#ff3f5d]">+</span>
+                {aboutContent.experienceNumber.replace("+", "")}<span className="text-[#ff3f5d]">+</span>
               </h3>
 
               <p className="mt-2 text-[12px] leading-[1.8] text-[#82756E] sm:text-[13px]">
-                Luxury Spa Treatments & our Services
+                {aboutContent.experienceLabel}
               </p>
             </div>
 
             <div className="pl-5 sm:pl-7">
               <h3 className="text-3xl font-bold tracking-tight text-[#292321] sm:text-[34px]">
-                40<span className="text-[#ff3f5d]">+</span>
+                {aboutContent.teamNumber.replace("+", "")}<span className="text-[#ff3f5d]">+</span>
               </h3>
 
               <p className="mt-2 text-[12px] leading-[1.8] text-[#82756E] sm:text-[13px]">
-                Certified our Therapists and Spa Experts
+                {aboutContent.teamLabel}
               </p>
             </div>
           </motion.div>
@@ -131,14 +126,14 @@ export default function About() {
         
           <motion.div variants={fadeUp} className="mt-9">
             <Link
-              href="/about"
+              href={aboutContent.buttonHref}
               className="group inline-flex items-center gap-3 rounded-full bg-[#79545B] py-1.5 pl-1.5 pr-6 text-[13px] font-semibold text-white shadow-[0_8px_25px_rgba(121,84,91,0.18)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#ff3f5d] hover:shadow-[0_12px_30px_rgba(201,143,152,0.3)]"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#79545B] transition-transform duration-300 group-hover:rotate-45">
                 <ArrowUpRight size={20} />
               </span>
 
-              More About Us
+              {aboutContent.buttonLabel}
             </Link>
           </motion.div>
         </motion.div>
@@ -158,8 +153,8 @@ export default function About() {
             className="absolute h-[98%] overflow-hidden  border-[5px] border-[#FFFAF6] shadow-[0_15px_45px_rgba(121,84,91,0.12)] sm:w-[100%]"
           >
             <Image
-              src="/images/beauty-1.jpg"
-              alt="Relaxing spa facial treatment"
+              src={aboutContent.image}
+              alt={aboutContent.imageAlt}
               fill
               priority={false}
               sizes="(max-width: 768px) 60vw, 350px"

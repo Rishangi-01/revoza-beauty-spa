@@ -22,51 +22,10 @@ import {
   MoveUpRight,
 } from "lucide-react";
 import { FaFacebook, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
+import { spaContentData } from "@/data";
 
-const recentBlogs = [
-  {
-    title: "The Art of Relaxation: Finding Your Inner Peace",
-    date: "December 12, 2026",
-    image: "/images/about-treatment.jpg",
-    href: "/blog/art-of-relaxation",
-  },
-  {
-    title: "Unlock the Secret to Naturally Glowing Skin",
-    date: "December 10, 2026",
-    image: "/images/beauty-1.jpg",
-    href: "/blog/naturally-glowing-skin",
-  },
-  {
-    title: "Self-Care Is Not a Luxury, It's a Lifestyle",
-    date: "December 08, 2026",
-    image: "/images/about-relax.jpg",
-    href: "/blog/self-care-lifestyle",
-  },
-  {
-    title: "Benefits of Aromatherapy for Your Mind & Body",
-    date: "December 05, 2026",
-    image: "/images/about-1.avif",
-    href: "/blog/aromatherapy-benefits",
-  },
-];
-
-const categories = [
-  { name: "Spa & Wellness", count: "08" },
-  { name: "Beauty & Skincare", count: "12" },
-  { name: "Self Care", count: "06" },
-  { name: "Healthy Lifestyle", count: "09" },
-  { name: "Massage Therapy", count: "05" },
-];
-
-const tags = [
-  "Spa",
-  "Wellness",
-  "Relaxation",
-  "Skincare",
-  "Massage",
-  "Self Care",
-  "Beauty",
-];
+const blogDetailsContent = spaContentData.blogDetailsPage;
+const recentBlogs = blogDetailsContent.recentBlogs;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -113,7 +72,7 @@ export default function BlogDetailSec() {
 
             <div className="flex items-center justify-between bg-[#ff3f5d] px-5 py-4">
               <h3 className="text-[14px] font-semibold text-white">
-                Recent Blogs
+                {blogDetailsContent.recentBlogsTitle}
               </h3>
 
               <BookOpen size={17} className="text-[#E8C5C5]" />
@@ -124,7 +83,7 @@ export default function BlogDetailSec() {
               {recentBlogs.map((blog, index) => (
                 <Link
                   href={blog.href}
-                  key={blog.title}
+                  key={index}
                   className="group flex items-center gap-3 border-b border-[#A79589]/20 pb-4 last:border-none last:pb-0"
                 >
 
@@ -172,8 +131,8 @@ export default function BlogDetailSec() {
           >
 
             <Image
-              src="/images/about-relax.jpg"
-              alt="Relaxing spa experience"
+              src={blogDetailsContent.contactImage}
+              alt={blogDetailsContent.contactImageAlt}
               fill
               sizes="(max-width: 1024px) 100vw, 320px"
               className="object-cover transition-transform duration-1000 group-hover:scale-110"
@@ -186,16 +145,15 @@ export default function BlogDetailSec() {
               <Sparkles size={24} className="text-[#E8C5C5]" />
 
               <h3 className="mt-4 text-[17px] font-semibold text-white">
-                Need a Moment for Yourself?
+                {blogDetailsContent.contactTitle}
               </h3>
 
               <p className="mt-2 text-[11px] leading-[1.8] text-white/80">
-                Discover the perfect spa experience and give your
-                body the relaxation it deserves.
+                {blogDetailsContent.contactDescription}
               </p>
 
               <Link
-                href="/contact-us"
+                href={blogDetailsContent.contactHref}
                 className="mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-[10px] font-bold text-[#79545B] transition-all duration-300 hover:bg-[#ff3f5d] hover:text-white"
               >
 
@@ -203,7 +161,7 @@ export default function BlogDetailSec() {
                   <ArrowUpRight size={16} />
                 </span>
 
-                Book Appointment
+                {blogDetailsContent.contactLabel}
 
               </Link>
 
@@ -230,8 +188,8 @@ export default function BlogDetailSec() {
           >
 
             <Image
-              src="/images/about-treatment.jpg"
-              alt="The art of relaxation spa treatment"
+              src={blogDetailsContent.heroImage}
+              alt={blogDetailsContent.heroImageAlt}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 75vw"
@@ -263,20 +221,18 @@ export default function BlogDetailSec() {
           >
 
             <span className="text-[10px] font-bold uppercase tracking-[2px] text-[#ff3f5d]">
-              Spa & Wellness Journal
+              {blogDetailsContent.category}
             </span>
 
             <h1 className="mt-3 text-[30px] font-semibold leading-[1.2] tracking-tight text-[#30272A] sm:text-[38px] lg:text-[42px]">
-              The Art of Relaxation:{" "}
+              {blogDetailsContent.titleFirst}{" "}
               <span className="text-[#ff3f5d]">
-                Finding Your Inner Peace
+                {blogDetailsContent.titleHighlight}
               </span>
             </h1>
 
             <p className="mt-3 text-[13px] leading-[2] text-[#A79589] sm:text-[14px]">
-              Discover how mindful relaxation, soothing spa rituals,
-              and thoughtful self-care practices can help restore
-              your natural energy and bring balance to your everyday life.
+              {blogDetailsContent.summary}
             </p>
 
           </motion.div>
@@ -295,23 +251,14 @@ export default function BlogDetailSec() {
               variants={fadeUp}
               className="text-[12px] leading-[2.1] text-[#82756E] sm:text-[13px]"
             >
-              In our busy everyday lives, finding a moment of peace
-              can sometimes feel impossible. Between work, responsibilities,
-              and daily routines, we often forget to take care of the most
-              important person — ourselves. Relaxation is not simply
-              about taking a break; it is about creating a healthy
-              connection between your mind, body, and soul.
+              {blogDetailsContent.introduction[0]}
             </motion.p>
 
             <motion.p
               variants={fadeUp}
               className="text-[12px] leading-[2.1] text-[#82756E] sm:text-[13px]"
             >
-              At Revoza, we believe that wellness begins with small
-              moments of mindful self-care. A calming massage, a peaceful
-              environment, natural skincare, and the gentle fragrance
-              of essential oils can create a beautiful experience
-              that allows you to reconnect with yourself.
+              {blogDetailsContent.introduction[1]}
             </motion.p>
 
           </motion.div>
@@ -327,16 +274,11 @@ export default function BlogDetailSec() {
           >
 
             <h2 className="text-[23px] font-semibold text-[#30272A] sm:text-[29px]">
-              Why Relaxation Is Important for Your Well-Being
+              {blogDetailsContent.firstSectionTitle}
             </h2>
 
             <p className="mt-4 text-[12px] leading-[2.1] text-[#82756E] sm:text-[13px]">
-              Relaxation plays an essential role in maintaining a
-              balanced lifestyle. Giving yourself time to slow down
-              helps you feel refreshed, more focused, and connected
-              with your personal well-being. Regular self-care
-              routines can become a meaningful part of a healthier
-              everyday lifestyle.
+              {blogDetailsContent.firstSectionDescription}
             </p>
 
           </motion.div>
@@ -352,13 +294,11 @@ export default function BlogDetailSec() {
           >
 
             <h2 className="text-[23px] font-semibold text-[#30272A] sm:text-[29px]">
-              Simple Ways to Create Your Own Relaxation Ritual
+              {blogDetailsContent.secondSectionTitle}
             </h2>
 
             <p className="mt-4 text-[12px] leading-[2.1] text-[#82756E] sm:text-[13px]">
-              You do not need a complicated routine to enjoy the
-              benefits of self-care. Simple daily habits can make
-              a meaningful difference in how you feel.
+              {blogDetailsContent.secondSectionDescription}
             </p>
 
           </motion.div>
@@ -373,27 +313,10 @@ export default function BlogDetailSec() {
             className="mt-6 space-y-4"
           >
 
-            {[
-              {
-                title: "Enjoy a Peaceful Environment",
-                text: "Create a comfortable space with soft lighting, soothing music, and calming fragrances.",
-              },
-              {
-                title: "Make Time for Self-Care",
-                text: "Set aside a little time every day to focus on yourself and your personal well-being.",
-              },
-              {
-                title: "Experience Relaxing Spa Treatments",
-                text: "Enjoy professional spa therapies designed to help you unwind and feel refreshed.",
-              },
-              {
-                title: "Practice Mindful Living",
-                text: "Slow down, take a deep breath, and appreciate the little moments throughout your day.",
-              },
-            ].map((item, index) => (
+            {blogDetailsContent.tips.map((item, index) => (
               <motion.div
                 // variants={fadeUp}
-                key={item.title}
+                key={index}
                 whileHover={{ x: 5 }}
                 className="group flex items-start gap-4 rounded-xl border border-[#E8C5C5]/30 bg-[#F8EFE8] p-4 transition-all duration-300 hover:bg-white hover:shadow-[0_8px_25px_rgba(121,84,91,0.06)] sm:p-5"
               >
@@ -410,7 +333,7 @@ export default function BlogDetailSec() {
                   </h3>
 
                   <p className="mt-2 text-[11px] leading-[1.9] text-[#A79589]">
-                    {item.text}
+                    {item.description}
                   </p>
                 </div>
 
@@ -439,15 +362,13 @@ export default function BlogDetailSec() {
               <Quote size={28} className="text-[#fff]" />
 
               <p className="mt-4 max-w-[650px] text-[17px] font-medium italic leading-[1.8] text-white sm:text-[21px]">
-                "Taking time for yourself is not a luxury.
-                It is an essential part of living a beautiful,
-                balanced and healthy life."
+                "{blogDetailsContent.quote}"
               </p>
 
               <div className="mt-5 h-[2px] w-12 bg-[#fff]" />
 
               <span className="mt-3 block text-[10px] font-semibold tracking-wide text-[#E8C5C5]">
-                REVOZA WELLNESS PHILOSOPHY
+                {blogDetailsContent.quoteSignature}
               </span>
 
             </div>
@@ -465,17 +386,11 @@ export default function BlogDetailSec() {
           >
 
             <h2 className="text-[23px] font-semibold text-[#30272A] sm:text-[28px]">
-              Make Your Wellness a Priority
+              {blogDetailsContent.finalTitle}
             </h2>
 
             <p className="mt-3 text-[12px] leading-[2.1] text-[#82756E] sm:text-[13px]">
-              Your wellness journey deserves attention, care, and
-              consistency. Whether you choose a soothing massage,
-              a refreshing facial, or simply a peaceful moment
-              for yourself, every little step matters.
-              At Revoza, we are here to make those moments
-              more special with thoughtful care and personalized
-              spa experiences.
+              {blogDetailsContent.finalDescription}
             </p>
 
           </motion.div>

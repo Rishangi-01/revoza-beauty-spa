@@ -12,51 +12,19 @@ import {
   FileText,
   ArrowUpRight,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { spaContentData } from "@/data";
 
-const policySections = [
-  {
-    number: "01",
-    title: "Information We Collect",
-    icon: UserRound,
-    content:
-      "We may collect personal information such as your name, email address, phone number, and other details when you contact us, book an appointment, or use our website.",
-  },
-  {
-    number: "02",
-    title: "How We Use Your Information",
-    icon: Database,
-    content:
-      "Your information helps us manage appointments, respond to enquiries, improve our services, share relevant updates, and provide you with a better experience.",
-  },
-  {
-    number: "03",
-    title: "Data Protection",
-    icon: LockKeyhole,
-    content:
-      "We take reasonable security measures to protect your personal information against unauthorized access, misuse, alteration, or disclosure.",
-  },
-  {
-    number: "04",
-    title: "Cookies & Tracking",
-    icon: Cookie,
-    content:
-      "Our website may use cookies and similar technologies to improve website functionality, understand visitor activity, and enhance your browsing experience.",
-  },
-  {
-    number: "05",
-    title: "Sharing of Information",
-    icon: ShieldCheck,
-    content:
-      "We do not sell your personal information. Information may only be shared with trusted service providers when necessary to operate our services or comply with legal obligations.",
-  },
-  {
-    number: "06",
-    title: "Your Privacy Rights",
-    icon: FileText,
-    content:
-      "You may contact us to request access to, correction of, or deletion of your personal information, subject to applicable legal requirements.",
-  },
-];
+const legalContent = spaContentData.legalPages.privacy;
+const policySections = legalContent.sections;
+const sectionIcons: Record<string, LucideIcon> = {
+  UserRound,
+  Database,
+  LockKeyhole,
+  Cookie,
+  ShieldCheck,
+  FileText,
+};
 
 const fadeUp = {
   hidden: { opacity: 0, y: 25 },
@@ -86,19 +54,19 @@ export default function PrivacyPolicySection() {
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#E8C5C5] bg-white/80 px-4 py-2">
             <ShieldCheck size={15} className="text-[#ff3f5d]" />
             <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#79545B]">
-              Your Privacy Matters
+              {legalContent.eyebrow}
             </span>
           </div>
 
           <h1 className="font-serif text-4xl font-medium leading-tight text-[#79545B] sm:text-5xl lg:text-6xl">
-            Privacy <span className="italic text-[#ff3f5d]">Policy</span>
+            {legalContent.titleFirst}{" "}
+            <span className="italic text-[#ff3f5d]">{legalContent.titleHighlight}</span>
           </h1>
 
           <div className="mx-auto my-6 h-[2px] w-16 rounded-full bg-[#C5A16D]" />
 
           <p className="mx-auto max-w-2xl text-sm leading-8 text-[#A79589] sm:text-base">
-            Your trust means everything to us. Learn how we collect, use, and
-            protect your personal information while you enjoy our services.
+            {legalContent.description}
           </p>
         </motion.div>
 
@@ -115,26 +83,23 @@ export default function PrivacyPolicySection() {
               <LockKeyhole size={20} />
             </div>
             <h2 className="font-serif text-xl font-semibold text-[#79545B] sm:text-2xl">
-              Your Privacy, Our Priority
+              {legalContent.introTitle}
             </h2>
           </div>
 
           <p className="text-sm leading-8 text-[#A79589] sm:text-base">
-            At Revoza, we respect your privacy and are committed to protecting
-            your personal information. This Privacy Policy explains how we
-            handle information collected through our website and services.
-            By using our website, you acknowledge this policy.
+            {legalContent.introDescription}
           </p>
         </motion.div>
 
         {/* Policy content */}
         <div className="space-y-4">
           {policySections.map((item, index) => {
-            const Icon = item.icon;
+            const Icon = sectionIcons[item.icon];
 
             return (
               <motion.article
-                key={item.number}
+                key={index}
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}

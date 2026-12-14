@@ -9,18 +9,20 @@ import {
   Sparkles,
   Send,
 } from "lucide-react";
+import { spaContentData } from "@/data";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 25 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, ease: "easeOut" },
+    transition: { duration: 0.7, ease: "easeOut" as const },
   },
 };
 
 export default function GetQuoteSection() {
   const [submitted, setSubmitted] = useState(false);
+  const quoteContent = spaContentData.quote.pageSection;
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -46,21 +48,19 @@ export default function GetQuoteSection() {
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#C98F98]/30 bg-white/70 px-4 py-2">
               <Sparkles size={15} className="text-[#ff3f5d]" />
               <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#79545B]">
-                Let's Create Something Beautiful
+                {quoteContent.eyebrow}
               </span>
             </div>
 
             <h2 className="font-serif text-4xl leading-[1.15] text-[#79545B] sm:text-5xl lg:text-6xl">
-              Get a Quote
+              {quoteContent.titleFirst}
               <span className="mt-2 block italic text-[#ff3f5d]">
-                For Your Wellness Journey.
+                {quoteContent.titleHighlight}
               </span>
             </h2>
 
             <p className="mt-7 max-w-lg text-sm leading-8 text-[#A79589] sm:text-base">
-              Your journey to relaxation and rejuvenation starts here.
-              Tell us what you are looking for, and let us create a
-              personalized experience just for you.
+              {quoteContent.description}
             </p>
 
             <div className="mt-10 flex items-center gap-4">
@@ -69,10 +69,10 @@ export default function GetQuoteSection() {
               </div>
               <div>
                 <p className="text-sm font-semibold text-[#79545B]">
-                  Personalized Wellness Experience
+                  {quoteContent.benefitTitle}
                 </p>
                 <p className="mt-1 text-xs text-[#A79589]">
-                  Designed around your needs and preferences.
+                  {quoteContent.benefitDescription}
                 </p>
               </div>
             </div>
@@ -80,7 +80,7 @@ export default function GetQuoteSection() {
             <div className="mt-8 h-px max-w-sm bg-[#E8C5C5]/70" />
 
             <p className="mt-6 font-serif text-xl italic text-[#C98F98]">
-              Your time. Your wellness. Your experience.
+              {quoteContent.closingLine}
             </p>
           </motion.div>
 
@@ -97,13 +97,13 @@ export default function GetQuoteSection() {
             <div className="relative rounded-[1.7rem] border border-white bg-white p-6 shadow-[0_20px_70px_rgba(121,84,91,0.09)] sm:p-10">
               <div className="mb-8">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#C5A16D]">
-                  Start Your Experience
+                  {quoteContent.formEyebrow}
                 </p>
                 <h3 className="mt-3 font-serif text-3xl text-[#79545B]">
-                  Request a Quote
+                  {quoteContent.formTitle}
                 </h3>
                 <p className="mt-2 text-sm text-[#A79589]">
-                  Fill in your details and we'll get back to you.
+                  {quoteContent.formDescription}
                 </p>
               </div>
 
@@ -115,16 +115,16 @@ export default function GetQuoteSection() {
                 >
                   <CheckCircle2 size={48} className="text-[#ff3f5d]" />
                   <h4 className="mt-5 font-serif text-2xl text-[#79545B]">
-                    Thank You!
+                    {quoteContent.successTitle}
                   </h4>
                   <p className="mt-3 text-sm text-[#A79589]">
-                    Your request has been submitted successfully.
+                    {quoteContent.successDescription}
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
                     className="mt-6 text-sm font-semibold text-[#ff3f5d] underline underline-offset-4"
                   >
-                    Send another request
+                    {quoteContent.resetLabel}
                   </button>
                 </motion.div>
               ) : (
@@ -132,24 +132,24 @@ export default function GetQuoteSection() {
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label className="mb-2 block text-xs font-semibold text-[#79545B]">
-                        Full Name *
+                        {quoteContent.nameLabel}
                       </label>
                       <input
                         type="text"
                         required
-                        placeholder="Your name"
+                        placeholder={quoteContent.namePlaceholder}
                         className="w-full rounded-xl border border-[#E8C5C5]/60 bg-[#FFFAF6] px-4 py-3.5 text-sm text-[#79545B] outline-none transition-all placeholder:text-[#A79589]/70 focus:border-[#ff3f5d] focus:bg-white focus:ring-4 focus:ring-[#ff3f5d]/10"
                       />
                     </div>
 
                     <div>
                       <label className="mb-2 block text-xs font-semibold text-[#79545B]">
-                        Email Address *
+                        {quoteContent.emailLabel}
                       </label>
                       <input
                         type="email"
                         required
-                        placeholder="you@example.com"
+                        placeholder={quoteContent.emailPlaceholder}
                         className="w-full rounded-xl border border-[#E8C5C5]/60 bg-[#FFFAF6] px-4 py-3.5 text-sm text-[#79545B] outline-none transition-all placeholder:text-[#A79589]/70 focus:border-[#ff3f5d] focus:bg-white focus:ring-4 focus:ring-[#ff3f5d]/10"
                       />
                     </div>
@@ -158,19 +158,19 @@ export default function GetQuoteSection() {
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label className="mb-2 block text-xs font-semibold text-[#79545B]">
-                        Phone Number *
+                        {quoteContent.phoneLabel}
                       </label>
                       <input
                         type="tel"
                         required
-                        placeholder="+91 00000 00000"
+                        placeholder={quoteContent.phonePlaceholder}
                         className="w-full rounded-xl border border-[#E8C5C5]/60 bg-[#FFFAF6] px-4 py-3.5 text-sm text-[#79545B] outline-none transition-all placeholder:text-[#A79589]/70 focus:border-[#ff3f5d] focus:bg-white focus:ring-4 focus:ring-[#ff3f5d]/10"
                       />
                     </div>
 
                     <div>
                       <label className="mb-2 block text-xs font-semibold text-[#79545B]">
-                        Select Service *
+                        {quoteContent.serviceLabel}
                       </label>
                       <select
                         required
@@ -178,24 +178,22 @@ export default function GetQuoteSection() {
                         className="w-full rounded-xl border border-[#E8C5C5]/60 bg-[#FFFAF6] px-4 py-3.5 text-sm text-[#79545B] outline-none transition-all focus:border-[#ff3f5d] focus:bg-white focus:ring-4 focus:ring-[#ff3f5d]/10"
                       >
                         <option value="" disabled>
-                          Choose a service
+                          {quoteContent.servicePlaceholder}
                         </option>
-                        <option>Holistic Facial</option>
-                        <option>Body Massage</option>
-                        <option>Skin Treatment</option>
-                        <option>Body Wellness</option>
-                        <option>Other Services</option>
+                        {quoteContent.services.map((service, index) => (
+                          <option key={index}>{service}</option>
+                        ))}
                       </select>
                     </div>
                   </div>
 
                   <div>
                     <label className="mb-2 block text-xs font-semibold text-[#79545B]">
-                      Your Message
+                      {quoteContent.messageLabel}
                     </label>
                     <textarea
                       rows={4}
-                      placeholder="Tell us a little about what you need..."
+                      placeholder={quoteContent.messagePlaceholder}
                       className="w-full resize-none rounded-xl border border-[#E8C5C5]/60 bg-[#FFFAF6] px-4 py-3.5 text-sm text-[#79545B] outline-none transition-all placeholder:text-[#A79589]/70 focus:border-[#ff3f5d] focus:bg-white focus:ring-4 focus:ring-[#ff3f5d]/10"
                     />
                   </div>
@@ -206,7 +204,7 @@ export default function GetQuoteSection() {
                     whileTap={{ scale: 0.97 }}
                     className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#ff3f5d] px-6 py-4 text-sm font-semibold tracking-wide text-white shadow-lg shadow-[#ff3f5d]/20 transition-all duration-300 hover:bg-[#79545B]"
                   >
-                    Send Your Request
+                    {quoteContent.submitLabel}
                     <Send
                       size={17}
                       className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"

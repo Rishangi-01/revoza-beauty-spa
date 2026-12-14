@@ -11,45 +11,10 @@ import {
   Clock3,
   Sparkles,
 } from "lucide-react";
+import { spaContentData } from "@/data";
 
-const blogPosts = [
-  {
-    id: "01",
-    category: "Wellness",
-    date: "December 12, 2026",
-    readTime: "5 Min Read",
-    title: "The Art of Relaxation: Finding Your Inner Peace",
-    description:
-      "Discover how mindful relaxation and soothing spa rituals can help restore your natural energy and bring balance to your everyday life.",
-    image:
-      "/images/about-treatment.jpg",
-    slug: "/blog/art-of-relaxation",
-  },
-  {
-    id: "02",
-    category: "Skincare",
-    date: "December 08, 2026",
-    readTime: "4 Min Read",
-    title: "Unlock the Secret to Naturally Glowing Skin",
-    description:
-      "Explore simple skincare rituals, botanical ingredients and professional facial treatments for healthy, radiant-looking skin.",
-    image:
-      "/images/about-treatment.jpg",
-    slug: "/blog/naturally-glowing-skin",
-  },
-  {
-    id: "03",
-    category: "Lifestyle",
-    date: "December 02, 2026",
-    readTime: "6 Min Read",
-    title: "Self-Care Is Not a Luxury, It's a Lifestyle",
-    description:
-      "Learn why taking time for yourself matters and how little wellness habits can make a beautiful difference in your daily routine.",
-    image:
-      "/images/about-treatment.jpg",
-    slug: "/blog/self-care-lifestyle",
-  },
-];
+const blogContent = spaContentData.home.blog;
+const blogPosts = blogContent.posts.slice(0, 3);
 
 const containerVariants = {
   hidden: {},
@@ -86,8 +51,7 @@ export default function BlogSection() {
       <div
         className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center opacity-[0.045]"
         style={{
-          backgroundImage:
-            "url('/images/about-treatment.jpg')",
+          backgroundImage: `url('${blogContent.backgroundImage}')`,
         }}
       />
 
@@ -112,13 +76,12 @@ export default function BlogSection() {
             {/* Pill Tag */}
             <div className="inline-flex items-center gap-2 rounded-full border border-[#E8C5C5] bg-[#FFFFFF] px-4 py-1.5 text-xs font-medium tracking-wide text-[#79545B] shadow-2xs mb-5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#ff3f5d]" />
-              Our Blog
+              {blogContent.badgeLabel}
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.15] tracking-tight text-[#2B1E20]">
-              Beauty, {" "}
-              <span className="text-[#ff3f5d] font-normal">wellness</span>{" "}
-              <span className="text-[#ff3f5d]"> & inspiration.</span>
+              {blogContent.titleFirst}{" "}
+              <span className="text-[#ff3f5d]">{blogContent.titleHighlight}</span>
             </h2>
           </motion.div>
 
@@ -130,19 +93,19 @@ export default function BlogSection() {
             className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-5"
           >
             <p className="text-sm sm:text-base leading-relaxed text-[#A79589] max-w-md lg:text-right">
-              Explore our latest stories, wellness tips and beauty inspirations to bring more balance, confidence and relaxation into your everyday life.
+              {blogContent.description}
             </p>
 
             <div className="flex items-center gap-3">
 
               <a
-                href="/blog"
+                href={blogContent.listingHref}
                 className="group inline-flex items-center gap-3 rounded-full bg-[#ff3f5d] pl-2 pr-6 py-2 text-sm font-medium text-[#FFFFFF] transition-all duration-300 hover:bg-[#79545B] shadow-xs"
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#ff3f5d] transition-transform duration-300 group-hover:rotate-45 group-hover:text-[#79545B]">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
-                <span>View All Blog</span>
+                <span>{blogContent.buttonLabel}</span>
               </a>
             </div>
           </motion.div>
@@ -159,7 +122,7 @@ export default function BlogSection() {
         >
           {blogPosts.map((blog, index) => (
             <motion.article
-              key={blog.id}
+              key={index}
               variants={cardVariants}
               whileHover={{
                 y: -10,
@@ -170,7 +133,7 @@ export default function BlogSection() {
               {/* Image Area */}
 
               <Link
-                href={blog.slug}
+                href={blog.href}
                 className="relative block overflow-hidden"
               >
                 <div className="relative h-[250px] overflow-hidden sm:h-[270px] lg:h-[255px]">
@@ -211,7 +174,7 @@ export default function BlogSection() {
 
                 {/* Title */}
 
-                <Link href={blog.slug}>
+                <Link href={blog.href}>
                   <h3 className="min-h-[64px] text-xl font-semibold leading-[1.5] text-[#79545B] transition-colors duration-300 group-hover:text-[#ff3f5d] sm:text-[21px]">
                     {blog.title}
                   </h3>
@@ -232,10 +195,10 @@ export default function BlogSection() {
                 <div className="mt-auto flex items-center justify-between">
 
                   <Link
-                    href={blog.slug}
+                    href={blog.href}
                     className="inline-flex items-center gap-3 text-[13px] font-semibold text-[#79545B] transition-all duration-300 group-hover:gap-5 group-hover:text-[#ff3f5d]"
                   >
-                    Read Article
+                    {blogContent.readArticleLabel}
 
                     <ArrowRight
                       size={16}
@@ -264,14 +227,14 @@ export default function BlogSection() {
           className="mt-10 flex justify-center sm:hidden"
         >
           <Link
-            href="/blog"
+            href={blogContent.listingHref}
             className="group inline-flex items-center gap-3 rounded-full bg-[#79545B] py-3 pl-3 pr-7 text-sm font-medium text-white transition-all duration-300 hover:bg-[#ff3f5d]"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#79545B] transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight size={19} />
             </span>
 
-            View All Blog
+            {blogContent.buttonLabel}
           </Link>
         </motion.div>
 

@@ -20,66 +20,14 @@ import {
   HandHeart,
   Gem,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 import { GiLotus, GiCandleLight } from "react-icons/gi";
+import { spaContentData } from "@/data";
 
-const FEATURES = [
-  {
-    id: "01",
-    title: "Certified Holistic Therapists",
-    description:
-      "Our experienced wellness specialists bring professional expertise, thoughtful attention and personalized care to every treatment.",
-    icon: Award,
-    tag: "Expert Care",
-  },
-  {
-    id: "02",
-    title: "100% Organic Botanical Oils",
-    description:
-      "Experience the goodness of carefully selected botanical ingredients and nourishing oils that make every ritual feel special.",
-    icon: Leaf,
-    tag: "Pure Ingredients",
-  },
-  {
-    id: "03",
-    title: "Bespoke Wellness Rituals",
-    description:
-      "Every experience is thoughtfully personalized around your comfort, preferences and individual wellness goals.",
-    icon: HeartHandshake,
-    tag: "Personalized Care",
-  },
-  {
-    id: "04",
-    title: "Private Tranquil Suites",
-    description:
-      "Enjoy peaceful, beautifully designed treatment spaces where soft lighting and calming details create a relaxing atmosphere.",
-    icon: ShieldCheck,
-    tag: "Complete Privacy",
-  },
-  {
-    id: "05",
-    title: "Thoughtful Attention to Detail",
-    description:
-      "From your welcome experience to the finishing touches, every little detail is designed to make you feel cared for.",
-    icon: Sparkles,
-    tag: "Special Experience",
-  },
-  {
-    id: "06",
-    title: "A Holistic Approach to Wellness",
-    description:
-      "We bring together relaxing therapies and mindful rituals to create a more balanced and refreshing spa experience.",
-    icon: Flower2,
-    tag: "Mind & Body",
-  },
-];
-
-const BENEFITS = [
-  "Personalized treatment recommendations",
-  "Premium botanical wellness products",
-  "Experienced and caring specialists",
-  "Peaceful and hygienic surroundings",
-];
+const whyContent = spaContentData.whyChooseUs;
+const philosophyContent = whyContent.philosophy;
+const philosophyIcons: Record<string, LucideIcon> = { Droplets, HandHeart, Gem };
 
 const fadeUp = {
   hidden: { opacity: 0, y: 35 },
@@ -135,7 +83,7 @@ export default function WhyChooseUsSec() {
 
       <div className="pointer-events-none absolute right-0 top-[0%] -z-10 hidden h-[400px] w-[250px] opacity-[0.12] lg:block">
         <Image
-          src="/images/top-right.png"
+          src={philosophyContent.decorationImage}
           alt=""
           fill
           sizes="250px"
@@ -157,8 +105,8 @@ export default function WhyChooseUsSec() {
             >
               <div className="relative h-[430px] overflow-hidden rounded-[28px] bg-[#F8EFE8] sm:h-[510px]">
                 <Image
-                  src="/images/about-treatment.jpg"
-                  alt="Relaxing botanical spa treatment"
+                  src={philosophyContent.image}
+                  alt={philosophyContent.imageAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover transition-transform duration-1000 hover:scale-105"
@@ -177,8 +125,8 @@ export default function WhyChooseUsSec() {
                 className="absolute -bottom-10 -right-2 h-44 w-40 overflow-hidden rounded-[22px] border-[6px] border-[#FFFAF6] shadow-xl sm:-right-8 sm:h-56 sm:w-52"
               >
                 <Image
-                  src="/images/about-relax.jpg"
-                  alt="Botanical spa oils and flowers"
+                  src={philosophyContent.secondaryImage}
+                  alt={philosophyContent.secondaryImageAlt}
                   fill
                   sizes="210px"
                   className="object-cover"
@@ -213,56 +161,35 @@ export default function WhyChooseUsSec() {
                 <Heart size={14} className="text-[#ff3f5d]" />
 
                 <span className="text-[10px] font-semibold uppercase tracking-[2px] text-[#79545B]">
-                  Our Wellness Philosophy
+                  {philosophyContent.eyebrow}
                 </span>
               </div>
 
               <h2 className="text-3xl font-semibold leading-tight text-[#79545B] sm:text-4xl lg:text-[46px]">
-                Because you deserve
+                {philosophyContent.titleFirst}
                 <span className="font-serif font-normal italic text-[#ff3f5d]">
                   {" "}
-                  more than a treatment.
+                  {philosophyContent.titleHighlight}
                 </span>
               </h2>
 
               <p className="mt-6 text-sm leading-8 text-[#A79589] sm:text-base">
-                We believe a spa experience should be more than simply taking
-                time out. It should be an opportunity to reconnect with
-                yourself, enjoy meaningful care and appreciate the little
-                moments of calm.
+                {philosophyContent.paragraphs[0]}
               </p>
 
               <p className="mt-4 text-sm leading-8 text-[#A79589]">
-                That is why every aspect of Revoza is thoughtfully considered,
-                from the atmosphere and products we choose to the personalized
-                attention you receive throughout your visit.
+                {philosophyContent.paragraphs[1]}
               </p>
 
               {/* PHILOSOPHY POINTS */}
 
               <div className="mt-9 space-y-5">
-                {[
-                  {
-                    icon: Droplets,
-                    title: "Nature-inspired treatments",
-                    desc: "Thoughtful botanical rituals and nourishing care.",
-                  },
-                  {
-                    icon: HandHeart,
-                    title: "Care that feels personal",
-                    desc: "Every guest deserves individual attention.",
-                  },
-                  {
-                    icon: Gem,
-                    title: "A premium experience",
-                    desc: "Beautiful spaces and carefully selected details.",
-                  },
-                ].map((item, index) => {
-                  const Icon = item.icon;
+                {philosophyContent.points.map((item, index) => {
+                  const Icon = philosophyIcons[item.icon];
 
                   return (
                     <motion.div
-                      key={item.title}
+                      key={index}
                       initial={{ opacity: 0, y: 15 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
@@ -282,7 +209,7 @@ export default function WhyChooseUsSec() {
                         </h4>
 
                         <p className="mt-1 text-xs leading-6 text-[#A79589]">
-                          {item.desc}
+                          {item.description}
                         </p>
                       </div>
                     </motion.div>

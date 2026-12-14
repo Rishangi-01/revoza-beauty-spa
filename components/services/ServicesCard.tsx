@@ -13,65 +13,21 @@ import {
   Waves,
   Leaf,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { spaContentData } from "@/data";
 
 import "swiper/css";
 
-const services = [
-  {
-    number: "02",
-    title: "Hot Stone Therapy",
-    description:
-      "Warm stones are gently placed on key points of the body to relax muscles.",
-    image: "/images/beauty-1.jpg",
-    icon: Hand,
-    href: "/services/service-details",
-  },
-  {
-    number: "03",
-    title: "Facial Skin Treatment",
-    description:
-      "Revitalize your skin with nourishing facial therapies that cleanse & hydrate.",
-    image: "/images/about-treatment.jpg",
-    icon: Sparkles,
-    href: "/services/service-details",
-  },
-  {
-    number: "04",
-    title: "Swedish Massage",
-    description:
-      "Gentle yet effective massage that enhances blood flow, relieves stress.",
-    image: "/images/about-1.avif",
-    icon: Waves,
-    href: "/services/service-details",
-  },
-  {
-    number: "05",
-    title: "Deep Tissue Massage",
-    description:
-      "Target tense muscles and improve comfort with therapeutic deep tissue massage.",
-    image: "/images/about-relax.jpg",
-    icon: Flower2,
-    href: "/services/service-details",
-  },
-  {
-    number: "06",
-    title: "Aromatherapy",
-    description:
-      "Experience calming essential oils and gentle techniques for complete relaxation.",
-    image: "/images/beauty-1.jpg",
-    icon: Leaf,
-    href: "/services/service-details",
-  },
-  {
-    number: "07",
-    title: "Body Wellness",
-    description:
-      "Restore your natural balance with personalized body wellness treatments.",
-    image: "/images/about-1.avif",
-    icon: Heart,
-    href: "/services/service-details",
-  },
-];
+const servicesContent = spaContentData.home.services;
+const services = servicesContent.items;
+const serviceIcons: Record<string, LucideIcon> = {
+  Hand,
+  Sparkles,
+  Waves,
+  Flower2,
+  Leaf,
+  Heart,
+};
 
 export default function ServicesCard() {
   return (
@@ -96,10 +52,10 @@ export default function ServicesCard() {
             className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
           >
             {services.map((service, index) => {
-              const Icon = service.icon;
+              const Icon = serviceIcons[service.icon];
 
               return (
-                <Link key={index} href={service.href}>
+                <Link key={index} href={servicesContent.detailHref}>
                   <motion.article
                     whileHover={{ y: -5 }}
                     transition={{ duration: 0.35 }}
@@ -140,8 +96,8 @@ export default function ServicesCard() {
                         />
 
                         <Link
-                          href={service.href}
-                          aria-label={`Explore ${service.title}`}
+                          href={servicesContent.detailHref}
+                          aria-label={`${servicesContent.cardAction} ${service.title}`}
                           className="flex h-9 w-9 translate-y-3 items-center justify-center rounded-full bg-white text-[#79545B] opacity-0 shadow-lg transition-all duration-500 hover:bg-[#ff3f5d] hover:text-white group-hover:translate-y-0 group-hover:opacity-100"
                         >
                           <ArrowUpRight size={19} />

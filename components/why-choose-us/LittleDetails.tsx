@@ -22,64 +22,20 @@ import {
 } from "lucide-react";
 
 import { GiLotus, GiCandleLight } from "react-icons/gi";
+import type { LucideIcon } from "lucide-react";
+import { spaContentData } from "@/data";
 
-const FEATURES = [
-  {
-    id: "01",
-    title: "Certified Holistic Therapists",
-    description:
-      "Our experienced wellness specialists bring professional expertise, thoughtful attention and personalized care to every treatment.",
-    icon: Award,
-    tag: "Expert Care",
-  },
-  {
-    id: "02",
-    title: "100% Organic Botanical Oils",
-    description:
-      "Experience the goodness of carefully selected botanical ingredients and nourishing oils that make every ritual feel special.",
-    icon: Leaf,
-    tag: "Pure Ingredients",
-  },
-  {
-    id: "03",
-    title: "Bespoke Wellness Rituals",
-    description:
-      "Every experience is thoughtfully personalized around your comfort, preferences and individual wellness goals.",
-    icon: HeartHandshake,
-    tag: "Personalized Care",
-  },
-  {
-    id: "04",
-    title: "Private Tranquil Suites",
-    description:
-      "Enjoy peaceful, beautifully designed treatment spaces where soft lighting and calming details create a relaxing atmosphere.",
-    icon: ShieldCheck,
-    tag: "Complete Privacy",
-  },
-  {
-    id: "05",
-    title: "Thoughtful Attention to Detail",
-    description:
-      "From your welcome experience to the finishing touches, every little detail is designed to make you feel cared for.",
-    icon: Sparkles,
-    tag: "Special Experience",
-  },
-  {
-    id: "06",
-    title: "A Holistic Approach to Wellness",
-    description:
-      "We bring together relaxing therapies and mindful rituals to create a more balanced and refreshing spa experience.",
-    icon: Flower2,
-    tag: "Mind & Body",
-  },
-];
-
-const BENEFITS = [
-  "Personalized treatment recommendations",
-  "Premium botanical wellness products",
-  "Experienced and caring specialists",
-  "Peaceful and hygienic surroundings",
-];
+const whyContent = spaContentData.whyChooseUs;
+const detailsContent = whyContent.detailsSection;
+const FEATURES = whyContent.features;
+const featureIcons: Record<string, LucideIcon> = {
+  Award,
+  Leaf,
+  HeartHandshake,
+  ShieldCheck,
+  Sparkles,
+  Flower2,
+};
 
 const fadeUp = {
   hidden: { opacity: 0, y: 35 },
@@ -126,7 +82,7 @@ export default function LittleDetails() {
 
       <div className="pointer-events-none absolute left-0 bottom-[0%] -z-10 hidden h-[400px] w-[250px] opacity-[0.12] lg:block">
         <Image
-          src="/images/top-right.png"
+          src={whyContent.philosophy.decorationImage}
           alt=""
           fill
           sizes="250px"
@@ -153,21 +109,19 @@ export default function LittleDetails() {
               <Sparkles size={14} className="text-[#ff3f5d]" />
 
               <span className="text-[10px] font-semibold uppercase tracking-[2.5px] text-[#79545B]">
-                Why Revoza
+                {detailsContent.eyebrow}
               </span>
             </div>
 
             <h2 className="text-3xl font-semibold leading-tight text-[#79545B] sm:text-4xl lg:text-5xl">
-              Little details.
+              {detailsContent.titleFirst}
               <span className="font-serif font-normal italic text-[#ff3f5d]">
-                {" "}
-                Exceptional care.
+                {" "}{detailsContent.titleHighlight}
               </span>
             </h2>
 
             <p className="mx-auto mt-5 max-w-xl text-sm leading-8 text-[#A79589] sm:text-base">
-              Discover the thoughtful touches and meaningful details that make
-              every Revoza experience special.
+              {detailsContent.description}
             </p>
           </motion.div>
 
@@ -180,12 +134,12 @@ export default function LittleDetails() {
             viewport={{ once: true, amount: 0.1 }}
             className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
           >
-            {FEATURES.map((feature) => {
-              const Icon = feature.icon;
+            {FEATURES.map((feature, index) => {
+              const Icon = featureIcons[feature.icon];
 
               return (
                 <motion.div
-                  key={feature.id}
+                  key={index}
                   variants={cardAnimation}
                   whileHover={{ y: -8 }}
                   className="group relative overflow-hidden rounded-[26px] border border-[#E8C5C5]/50 bg-white p-7 shadow-[0_8px_30px_rgba(121,84,91,0.035)] transition-all duration-500 hover:border-[#C98F98] hover:shadow-[0_20px_50px_rgba(121,84,91,0.10)] sm:p-8"
