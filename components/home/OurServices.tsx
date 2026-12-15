@@ -48,7 +48,7 @@ export default function OurServices() {
   return (
     <section
       id="services"
-      className="relative overflow-hidden bg-[#FFF] py-8 sm:py-12 lg:py-12"
+      className="relative overflow-hidden bg-[#FFF] py-8 sm:py-12 lg:py-12 w-full"
     >
       <div className="pointer-events-none absolute -left-40 top-10 h-80 w-80 rounded-full bg-[#E8C5C5]/20 blur-[120px]" />
 

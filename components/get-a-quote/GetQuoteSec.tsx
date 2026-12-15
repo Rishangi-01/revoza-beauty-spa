@@ -52,9 +52,9 @@ export default function GetQuoteSection() {
               </span>
             </div>
 
-            <h2 className="font-serif text-4xl leading-[1.15] text-[#79545B] sm:text-5xl lg:text-6xl">
+            <h2 className="text-4xl text-[#79545B] sm:text-5xl lg:text-6xl">
               {quoteContent.titleFirst}
-              <span className="mt-2 block italic text-[#ff3f5d]">
+              <span className="mt-2 block text-[#ff3f5d]">
                 {quoteContent.titleHighlight}
               </span>
             </h2>

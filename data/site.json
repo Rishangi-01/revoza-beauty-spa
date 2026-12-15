@@ -2495,7 +2495,6 @@
             { "name": "Testimonials", "href": "/testimonials" },
             { "name": "Why Choose Us", "href": "/why-choose-us" },
             { "name": "FAQs", "href": "/faqs" },
-            { "name": "Gallery", "href": "/gallery" },
             { "name": "Get A Quote", "href": "/get-a-quote" },
             { "name": "Privacy & Policy", "href": "/privacy-policy" },
             { "name": "Terms & Conditions", "href": "/terms-and-conditions" },
@@ -2554,7 +2553,7 @@
       "bookHref": "/contact",
       "topLabel": "Top",
       "locationTitle": "Our Location",
-      "addressLines": ["Your Spa Address,", "New Delhi, India"],
+      "addressLines": ["742 Evergreen Terrace (or 123 Main St),", "Springfield, 62704, United States"],
       "phoneTitle": "Phone Number",
       "phone": "+91 98765 43210",
       "phoneHref": "tel:+919876543210",
@@ -2761,6 +2760,14 @@
         "pageLabelTemplate": "Page {page}",
         "items": [
           {
+            "number": "01",
+            "title": "Hot Stone Therapy",
+            "description": "Warm stones are gently placed on key points of the body to relax muscles.",
+            "image": "/images/beauty-1.webp",
+            "href": "/services/hot-stone-therapy",
+            "icon": "Hand"
+          },
+          {
             "number": "02",
             "title": "Hot Stone Therapy",
             "description": "Warm stones are gently placed on key points of the body to relax muscles.",
@@ -2846,18 +2853,9 @@
             "description": "Acoustic-insulated treatment sanctuaries with warm candlelight and heated organic linens for uninterrupted stillness."
           }
         ],
-        "testimonialHighlights": [
-          {
-            "quote": "The warm candlelit atmosphere and personalized facial therapy completely reset my nervous system.",
-            "author": "Ananya Sharma",
-            "tag": "Signature Botanical Facial"
-          },
-          {
-            "quote": "From the herbal welcome ritual to the deep tissue release, every moment feels thoughtfully curated.",
-            "author": "Meera Kapoor",
-            "tag": "Holistic Full-Body Ritual"
-          }
-        ],
+        "quote": "A Sanctuary for Mind, Body & Soul",
+        "imgTitle": "Your Journey to Complete Renewal",
+        "tagLine": "Immerse yourself in thoughtfully curated wellness rituals, where expert hands, natural botanicals, and personalized care restore balance and awaken your senses.",
         "bookingLabel": "Book Your Experience",
         "verifiedGuestLabel": "Verified Guest",
         "returningGuestsValue": "98%",
@@ -3206,7 +3204,7 @@
         "contentTitleSecond": "Restore Your Soul.",
         "contentDescription": "Wellness is more than a routine; it is a commitment to yourself. At Revoza, we believe in creating meaningful moments that encourage you to pause.",
         "buttonLabel": "Begin Your Wellness Journey",
-        "buttonHref": "/contact-us",
+        "buttonHref": "/contact",
         "items": [
           {
             "number": "01",
@@ -3426,7 +3424,7 @@
         "contactImageAlt": "Relaxing spa treatment",
         "contactTitle": "Contact Us Today!",
         "contactDescription": "Experience profound relaxation as our expert therapists release tension.",
-        "contactHref": "/contact-us",
+        "contactHref": "/contact",
         "contactLabel": "Contact Us",
         "mainImage": "/images/about-treatment.webp",
         "mainImageAlt": "Deep tissue massage spa treatment",
@@ -3938,7 +3936,7 @@
           "Advanced Holistic Skincare Training",
           "Specialist in Botanical Facial Rituals"
         ],
-        "contactHref": "/contact-us",
+        "contactHref": "/contact",
         "bookLabel": "Book a Consultation"
       },
       "detailHref": "/team/team-details",
@@ -4329,7 +4327,7 @@
       "contactImageAlt": "Relaxing spa experience",
       "contactTitle": "Need a Moment for Yourself?",
       "contactDescription": "Discover the perfect spa experience and give your body the relaxation it deserves.",
-      "contactHref": "/contact-us",
+      "contactHref": "/contact",
       "contactLabel": "Book Appointment",
       "heroImage": "/images/about-treatment.webp",
       "heroImageAlt": "The art of relaxation spa treatment",

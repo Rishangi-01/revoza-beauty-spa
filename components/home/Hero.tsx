@@ -22,7 +22,7 @@ export default function Hero() {
   return (
     <section className="relative flex min-h-[720px] w-full items-center overflow-hidden bg-[#29271f] sm:min-h-[780px] lg:min-h-[800px]">
 
-      {/* Background Image */}
+  
       <div className="absolute inset-0">
         <Image
           src={heroContent.desktopImage}
@@ -33,14 +33,14 @@ export default function Hero() {
           className="object-cover object-center"
         />
 
-        {/* Overlay Only Behind Text Area */}
+        
         <div className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#17150f]/90 via-[#17150f]/65 to-transparent sm:w-[85%] lg:w-[68%]" />
       </div>
 
-      {/* Soft Pink Glow */}
+     
       <div className="pointer-events-none absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-[#d66775]/20 blur-[120px]" />
 
-      {/* Content */}
+   
       <div className="relative z-10 mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-12 pb-16 pt-36 sm:pt-40 lg:grid-cols-[1.3fr_0.7fr] px-5 sm:px-8 lg:px-10 lg:pb-20">
 
         <motion.div
@@ -89,7 +89,7 @@ export default function Hero() {
           >
             <Link
               href={heroContent.buttonHref}
-              className="items-center gap-3 rounded-full border border-white/15 bg-white/10 py-1.5 pl-1.5 pr-4 text-[13px] font-semibold text-white transition-all duration-300 hover:bg-[#d66775] hover:shadow-[0_5px_25px_rgba(187,147,86,0.35)] sm:flex"
+              className="items-center gap-3 rounded-full border border-white/15 bg-white/10 py-1.5 pl-1.5 pr-4 text-[13px] font-semibold text-white transition-all duration-300 hover:bg-[#d66775] hover:shadow-[0_5px_25px_rgba(187,147,86,0.35)] sm:flex flex"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#302b20] transition-transform duration-300 group-hover:rotate-45">
                 <ArrowUpRight size={20} />

@@ -72,10 +72,10 @@ export default function FaqSec() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.75, delay: 0.1, ease: luxuryEase }}
-              className="mt-6 font-serif text-4xl font-semibold leading-[1.12] tracking-tight text-[#79545B] sm:text-4xl"
+              className="text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.15] tracking-tight text-[#2B1E20]"
             >
               {faqContent.heading}{" "}
-              <span className="relative inline-block italic font-normal text-[#ff3f5d]">
+              <span className="relative inline-block font-normal text-[#ff3f5d]">
                 {faqContent.highlight}
                 <motion.span
                   initial={{ scaleX: 0 }}

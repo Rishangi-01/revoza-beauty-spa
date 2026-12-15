@@ -5,13 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUp,
   ArrowUpRight,
-  Sparkles,
+  Mail,
   MapPin,
   Phone,
-  Clock,
-  CheckCircle2,
-  Send,
-  Heart,
 } from "lucide-react";
 import {
   PiFlowerLotusDuotone,
@@ -103,7 +99,6 @@ export default function Footer() {
       </motion.div>
 
       <div className="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-10">
-        {/* 2. FLOATING VIP NEWSLETTER & SANCTUARY INVITE CARD */}
         <motion.div
           initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -112,7 +107,6 @@ export default function Footer() {
           className=""
         ></motion.div>
 
-        {/* 3. MAIN FOOTER NAVIGATION GRID */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -121,9 +115,9 @@ export default function Footer() {
             hidden: {},
             visible: { transition: { staggerChildren: 0.1 } },
           }}
-          className="mt-16 grid grid-cols-1 gap-12 border-b border-[#E8C5C5] pb-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-10"
+          className="mt-16 grid grid-cols-2 gap-12 border-b border-[#E8C5C5] pb-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-10"
         >
-          {/* Brand Column (4 Cols) */}
+
           <motion.div
             variants={{
               hidden: { opacity: 0, y: 20 },
@@ -133,7 +127,7 @@ export default function Footer() {
                 transition: { duration: 0.65, ease: luxuryEase },
               },
             }}
-            className="lg:col-span-4"
+            className="lg:col-span-4 col-span-2"
           >
             <Link
               href={spaContentData.navigation.links[0].href}
@@ -154,7 +148,7 @@ export default function Footer() {
               {footerContent.about}
             </p>
 
-            {/* Social Media Buttons */}
+            
             <div className="mt-6 flex items-center gap-3">
               {footerContent.socials.map((social, index) => {
                 const Icon = socialIcons[social.icon];
@@ -174,7 +168,7 @@ export default function Footer() {
             </div>
           </motion.div>
 
-          {/* Treatments Links (2.5 Cols -> 3 Cols) */}
+       
           <motion.div
             variants={{
               hidden: { opacity: 0, y: 20 },
@@ -204,7 +198,7 @@ export default function Footer() {
             </ul>
           </motion.div>
 
-          {/* Sanctuary Links (2 Cols) */}
+      
           <motion.div
             variants={{
               hidden: { opacity: 0, y: 20 },
@@ -234,7 +228,7 @@ export default function Footer() {
             </ul>
           </motion.div>
 
-          {/* Visit & Hours Card (3 Cols) */}
+   
           <motion.div
             variants={{
               hidden: { opacity: 0, y: 20 },
@@ -244,7 +238,7 @@ export default function Footer() {
                 transition: { duration: 0.65, ease: luxuryEase },
               },
             }}
-            className="lg:col-span-3"
+            className="lg:col-span-3 col-span-2"
           >
             <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C5A16D]">
               {footerContent.visitTitle}
@@ -267,6 +261,15 @@ export default function Footer() {
                   {footerContent.phone}
                 </a>
               </div>
+              <div className="flex items-center gap-3">
+                <Mail className="h-4 w-4 shrink-0 text-[#C5A16D]" />
+                <a
+                  href={footerContent.emailHref}
+                  className="text-xs font-semibold text-[#79545B] transition-colors hover:text-[#ff3f5d]"
+                >
+                  {footerContent.email}
+                </a>
+              </div>
 
               <motion.a
                 href={footerContent.bookHref}
@@ -281,7 +284,7 @@ export default function Footer() {
           </motion.div>
         </motion.div>
 
-        {/* 4. BOTTOM LEGAL & BACK-TO-TOP BAR */}
+    
         <div className="flex flex-col items-center justify-between gap-4 py-8 text-xs text-[#A79589] sm:flex-row">
           <p className="flex items-center gap-1.5">
             {footerContent.copyrightName}
@@ -301,7 +304,7 @@ export default function Footer() {
               {footerContent.termsLabel}
             </a>
 
-            {/* Animated Scroll-to-Top Pill */}
+        
             <motion.button
               type="button"
               onClick={scrollToTop}

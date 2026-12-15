@@ -149,7 +149,7 @@ export default function About() {
           <motion.div
             whileHover={{ scale: 1.025 }}
             transition={{ duration: 0.6 }}
-            className="absolute h-[98%] overflow-hidden  border-[5px] border-[#FFFAF6] shadow-[0_15px_45px_rgba(121,84,91,0.12)] sm:w-[100%]"
+            className="absolute h-[98%] overflow-hidden  border-[5px] border-[#FFFAF6] shadow-[0_15px_45px_rgba(121,84,91,0.12)] w-[100%] sm:w-[100%]"
           >
             <Image
               src={aboutContent.image}

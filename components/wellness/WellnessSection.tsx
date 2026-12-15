@@ -73,27 +73,21 @@ const WellnessSection = () => {
             </span>
           </div>
 
-          <h2 className="font-serif text-3xl font-medium leading-tight text-[#79545B] sm:text-4xl md:text-4xl">
-            {wellnessContent.titleFirst}
-            <span className="mt-1 block italic text-[#ff3f5d]">
-              {wellnessContent.titleHighlight}
-            </span>
-          </h2>
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.15] tracking-tight text-[#2B1E20]">
+              {wellnessContent.titleFirst}{" "}
+              <span className="text-[#ff3f5d]">
+                {wellnessContent.titleHighlight}
+              </span>
+            </h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#A79589] sm:text-base">
             {wellnessContent.description}
           </p>
-
-          <div className="mx-auto mt-7 flex items-center justify-center gap-2">
-            <span className="h-px w-12 bg-[#E8C5C5]" />
-            <Flower2 size={17} className="text-[#C5A16D]" />
-            <span className="h-px w-12 bg-[#E8C5C5]" />
-          </div>
         </motion.div>
 
-        {/* Main Content */}
+        
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          {/* Left Image */}
+          
           <motion.div
             initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -45 }}
             whileInView={{ opacity: 1, x: 0 }}

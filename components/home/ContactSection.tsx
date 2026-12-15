@@ -219,7 +219,7 @@ export default function ContactSection() {
                         name="service"
                         required
                         defaultValue=""
-                        className="w-full appearance-none rounded-xl border border-[#E8C5C5] bg-white px-4 py-4 text-sm text-[#79545B] outline-none transition-all duration-300 hover:border-[#C98F98] focus:border-[#ff3f5d] focus:ring-4 focus:ring-[#ff3f5d]/10"
+                        className="w-full rounded-xl border border-[#E8C5C5] bg-white px-4 py-4 text-sm text-[#79545B] outline-none transition-all duration-300 hover:border-[#C98F98] focus:border-[#ff3f5d] focus:ring-4 focus:ring-[#ff3f5d]/10"
                       >
                         <option value="" disabled>
                           {contactContent.subjectPlaceholder}

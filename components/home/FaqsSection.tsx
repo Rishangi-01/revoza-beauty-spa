@@ -48,7 +48,7 @@ export default function FaqsSection() {
 
       <div className="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* LEFT COLUMN: Editorial Header & Parallax Image */}
+          
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             {/* Pill Badge */}
             <motion.div
@@ -67,16 +67,16 @@ export default function FaqsSection() {
               </span>
             </motion.div>
 
-            {/* Staggered Heading */}
+            
             <motion.h2
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.75, delay: 0.1, ease: luxuryEase }}
-              className="mt-6 font-serif text-4xl font-semibold leading-[1.12] tracking-tight text-[#79545B] sm:text-4xl"
+              className="text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.15] tracking-tight text-[#2B1E20]"
             >
               {faqContent.heading}{" "}
-              <span className="relative inline-block italic font-normal text-[#ff3f5d]">
+              <span className="relative inline-block font-normal text-[#ff3f5d]">
                 {faqContent.highlight}
                 <motion.span
                   initial={{ scaleX: 0 }}
