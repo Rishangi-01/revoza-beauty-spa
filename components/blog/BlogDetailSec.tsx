@@ -52,7 +52,7 @@ export default function BlogDetailSec() {
   return (
     <section className="relative bg-[#FFFAF6] py-8 sm:py-12 lg:py-12">
 
-      <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-start gap-8 px-5 sm:px-8 lg:px-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[320px_minmax(0,1fr)]">
+      <div className="mx-auto max-w-[1600px] grid grid-cols-1 items-start gap-8 px-5 sm:px-8 lg:px-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[320px_minmax(0,1fr)]">
 
         {/* ======================================
              LEFT STICKY ASIDE

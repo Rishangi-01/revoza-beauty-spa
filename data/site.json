@@ -804,11 +804,11 @@
               },
               "email": {
                 "label": "Email Address *",
-                "placeholder": "you@example.com"
+                "placeholder": "info@XYZ.com"
               },
               "phone": {
                 "label": "Phone Number *",
-                "placeholder": "+91 98765 43210"
+                "placeholder": "+1 00000000000"
               },
               "interest": {
                 "label": "Consultation Type *",
@@ -953,14 +953,14 @@
               "contactLabel": "Contact Us",
               "contactHref": "/contact",
               "ariaLabel": "Mobile navigation",
-              "phoneLabel": "+91 98765 43210",
-              "phoneHref": "tel:+919876543210",
-              "emailLabel": "hello@revozaspa.com",
-              "emailHref": "mailto:hello@revozaspa.com"
+              "phoneLabel": "+1 00000000000",
+              "phoneHref": "tel:+100000000000",
+              "emailLabel": "info@XYZ.com",
+              "emailHref": "mailto:info@XYZ.com"
             },
-            "addressLines": ["Your Spa Address", "New Delhi, India"],
-            "emails": ["hello@revozaspa.com"],
-            "phones": ["+91 98765 43210"],
+            "addressLines": ["742 Evergreen Terrace (or 123 Main St), Springfield, IL (Illinois), 62704, United States"],
+            "emails": ["info@XYZ.com"],
+            "phones": ["+1 00000000000"],
             "callLabel": "Call Us Directly",
             "bannerImage": "/images/spa-hero.webp",
             "socials": [
@@ -2001,14 +2001,14 @@
                 "icon": "Phone",
                 "symbol": "☎",
                 "title": "Call Us Directly",
-                "href": "tel:+919876543210",
+                "href": "tel:+100000000000",
                 "field": "phones"
               },
               {
                 "icon": "Mail",
                 "symbol": "✉",
                 "title": "Email Concierge",
-                "href": "mailto:hello@revozaspa.com",
+                "href": "mailto:info@XYZ.com",
                 "field": "emails"
               },
               {
@@ -2044,9 +2044,9 @@
               "mobileEyebrow": "Get In Touch",
               "requiredMarker": "*",
               "emailLabel": "Email Concierge",
-              "emailValue": "hello@revozaspa.com",
+              "emailValue": "info@XYZ.com",
               "phoneLabel": "Call Us Directly",
-              "phoneValue": "+91 98765 43210",
+              "phoneValue": "+1 00000000000",
               "backgroundImage": "/images/appointment-bg.webp",
               "backgroundImageAlt": "",
               "fields": {
@@ -2329,15 +2329,15 @@
             "contactDetails": [
               {
                 "title": "Call Us Directly",
-                "value": "+91 98765 43210",
-                "href": "tel:+919876543210",
+                "value": "+1 00000000000",
+                "href": "tel:+100000000000",
                 "icon": "Phone",
                 "symbol": "☎"
               },
               {
                 "title": "Email Concierge",
-                "value": "hello@revozaspa.com",
-                "href": "mailto:hello@revozaspa.com",
+                "value": "info@XYZ.com",
+                "href": "mailto:info@XYZ.com",
                 "icon": "Mail",
                 "symbol": "✉"
               },
@@ -2555,11 +2555,11 @@
       "locationTitle": "Our Location",
       "addressLines": ["742 Evergreen Terrace (or 123 Main St),", "Springfield, 62704, United States"],
       "phoneTitle": "Phone Number",
-      "phone": "+91 98765 43210",
-      "phoneHref": "tel:+919876543210",
+      "phone": "+1 00000000000",
+      "phoneHref": "tel:+100000000000",
       "emailTitle": "Email Address",
-      "email": "hello@revozaspa.com",
-      "emailHref": "mailto:hello@revozaspa.com",
+      "email": "info@XYZ.com",
+      "emailHref": "mailto:info@XYZ.com",
       "hoursTitle": "Opening Hours",
       "hoursLines": [
         "Mon - Sat: 9:00 AM - 8:00 PM",
@@ -3643,9 +3643,9 @@
         "nameLabel": "Full Name *",
         "namePlaceholder": "Your name",
         "emailLabel": "Email Address *",
-        "emailPlaceholder": "you@example.com",
+        "emailPlaceholder": "info@XYZ.com",
         "phoneLabel": "Phone Number *",
-        "phonePlaceholder": "+91 00000 00000",
+        "phonePlaceholder": "+1 00000000000",
         "serviceLabel": "Select Service *",
         "servicePlaceholder": "Choose a service",
         "messageLabel": "Your Message",
@@ -3961,8 +3961,8 @@
       "supportBadge": "Concierge Support",
       "supportTitle": "Still Have Questions?",
       "supportDescription": "Our spa concierge is happy to help you choose the ideal ritual, customize a package, or arrange a private group visit.",
-      "phone": "+91 98765 43210",
-      "email": "hello@revozaspa.com",
+      "phone": "+1 00000000000",
+      "email": "info@XYZ.com",
       "hours": "Tue – Sun: 9:00 AM – 8:00 PM",
       "contactLabel": "Contact Concierge",
       "contactHref": "/contact",
@@ -4160,13 +4160,13 @@
         {
           "icon": "Phone",
           "title": "Call Us Directly",
-          "line1": "+91 98765 43210",
+          "line1": "+1 00000000000",
           "line2": ""
         },
         {
           "icon": "Mail",
           "title": "Email Concierge",
-          "line1": "hello@revozaspa.com",
+          "line1": "info@XYZ.com",
           "line2": ""
         },
         {
